@@ -1,6 +1,7 @@
 from unittest import TestCase
 from unittest.mock import patch
 from types import SimpleNamespace
+from datetime import date, timedelta
 
 import pandas as pd
 
@@ -136,6 +137,36 @@ class PredictionFeatureEngineeringTests(TestCase):
 
 
 class SportsEventsFixtureFallbackTests(TestCase):
+    def test_future_lookup_anchors_seven_day_window_to_requested_date(self):
+        from predict.external_fixture_providers import sportsevents_fetch_matches_by_date
+
+        target_day = date.today() + timedelta(days=12)
+        payload = {
+            "data": [{
+                "id": 98765,
+                "teamHome": "Alpha",
+                "teamAway": "Beta",
+                "startsAt": f"{target_day.isoformat()}T12:00:00Z",
+            }]
+        }
+        with (
+            patch("predict.external_fixture_providers._se_tournament_id", return_value=151267),
+            patch("predict.external_fixture_providers.cache.get", return_value=None),
+            patch("predict.external_fixture_providers.cache.set") as cache_set,
+            patch("predict.external_fixture_providers._get_json", return_value=payload) as get_json,
+        ):
+            result = sportsevents_fetch_matches_by_date("GHA", target_day.isoformat())
+
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0]["homeTeam"]["name"], "Alpha")
+        self.assertEqual(get_json.call_args.kwargs["params"]["from"], target_day.isoformat())
+        self.assertEqual(
+            get_json.call_args.kwargs["params"]["to"],
+            (target_day + timedelta(days=7)).isoformat(),
+        )
+        cache_set.assert_called_once()
+
+
     @patch("predict.external_fixture_providers.sportsevents_fetch_matches_by_date")
     @patch("predict.openfootball.fetch_matches_by_date")
     def test_openfootball_remains_primary_when_it_has_fixtures(self, openfootball, sportsevents):
