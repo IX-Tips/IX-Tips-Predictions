@@ -4,8 +4,8 @@
 {% block title %}Actual Match Results{% endblock %}
 
 {% block content %}
-<div class="container py-4">
-    <h3 class="mb-4">📊 Actual Match Results</h3>
+<div class="container py-4 ix-results-page">
+    <header class="ix-results-heading"><div><h1>Actual Match Results</h1><p>Review completed fixtures and confirmed scorelines.</p></div></header>
 
     <form method="get" class="row g-3 mb-4">
         <div class="col-md-4">
@@ -21,8 +21,8 @@
 
     {% if results %}
     <div class="table-responsive">
-        <table class="table table-bordered table-striped">
-            <thead class="thead-dark">
+        <table class="table ix-results-table">
+            <thead>
                 <tr>
                     <th>Home Team</th>
                     <th>Score</th>
