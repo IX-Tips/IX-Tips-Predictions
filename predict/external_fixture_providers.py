@@ -206,7 +206,9 @@ _SE_NAME_ALIASES = {
     "NGA": ("NPFL",),
     "RWA": ("Premier League",),
     "SEN": ("Ligue 1", "Ligue 1 Sénégal", "Ligue 1 Sénégal 2026/2027"),
-    "ZAF": ("Premiership", "Betway Premiership", "Betway Premiership 2026/27"),
+    # Prefer the stable, unseasoned canonical catalogue entry when both it and
+    # the season-labelled duplicate are present.
+    "ZAF": ("Betway Premiership", "Betway Premiership 2026/27", "Premiership"),
     "TZA": ("Ligi Kuu Bara", "NBC Premier League", "NBC Premier League 2026/27"),
     "UGA": ("Premier League",),
     "ZMB": ("Super League",),
@@ -219,19 +221,25 @@ def _se_tournament_id(competition_code):
     if not country:
         return None
     aliases = _SE_NAME_ALIASES.get(code) or (COMPETITIONS.get(code),)
-    wanted = {_norm(alias) for alias in aliases if alias}
     rows = _se_tournaments(country)
-    candidates = []
-    for row in rows:
-        title = row.get("name") or row.get("tournament") or row.get("title") or row.get("tournamentName") or row.get("tournament_name")
-        if isinstance(title, dict):
-            title = title.get("name") or title.get("title")
-        if _norm(title) in wanted:
-            candidates.append(row)
-    # South Africa currently exposes duplicate/season-labelled Betway
-    # Premiership entries. Refuse to choose until fixture feeds are compared.
-    if len(candidates) == 1:
-        return candidates[0].get("id") or candidates[0].get("tournamentId")
+    # Alias order is intentional: prefer the most specific, stable catalogue
+    # name before season-labelled duplicates or broad fallback names.
+    for alias in aliases:
+        wanted = _norm(alias)
+        if not wanted:
+            continue
+        candidates = []
+        for row in rows:
+            title = row.get("name") or row.get("tournament") or row.get("title") or row.get("tournamentName") or row.get("tournament_name")
+            if isinstance(title, dict):
+                title = title.get("name") or title.get("title")
+            if _norm(title) == wanted:
+                candidates.append(row)
+        if len(candidates) == 1:
+            return candidates[0].get("id") or candidates[0].get("tournamentId")
+        if len(candidates) > 1:
+            # Duplicate exact names are still ambiguous; never guess by row order.
+            return None
     # Avoid fuzzy tournament selection: it can silently mix cups and leagues.
     return None
 

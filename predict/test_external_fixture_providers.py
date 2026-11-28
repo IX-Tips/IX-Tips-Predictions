@@ -57,12 +57,18 @@ class ExternalFixtureProviderTests(TestCase):
             ):
                 self.assertEqual(_se_tournament_id(code), expected_id)
 
-    def test_south_africa_duplicate_premiership_entries_remain_unmapped(self):
+    def test_south_africa_prefers_stable_canonical_premiership_entry(self):
         with patch("predict.external_fixture_providers._se_tournaments", return_value=[
             {"id": 9146, "name": "Betway Premiership"},
             {"id": 151664, "name": "Betway Premiership 2026/27"},
         ]):
-            self.assertIsNone(_se_tournament_id("ZAF"))
+            self.assertEqual(_se_tournament_id("ZAF"), 9146)
+
+    def test_south_africa_uses_season_entry_if_canonical_name_is_absent(self):
+        with patch("predict.external_fixture_providers._se_tournaments", return_value=[
+            {"id": 151664, "name": "Betway Premiership 2026/27"},
+        ]):
+            self.assertEqual(_se_tournament_id("ZAF"), 151664)
 
     @patch("predict.external_fixture_providers._se_tournaments", return_value=[
         {"id": 11, "name": "FKF Premier League"}
