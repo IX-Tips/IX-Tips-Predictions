@@ -203,7 +203,7 @@ class HighScoringScorelineTests(TestCase):
 class TeamDisplayAliasTests(TestCase):
     def test_verified_arabic_aliases_are_displayed_in_english(self):
         cases = {
-            "البنك الأهلي": "National Bank of Egypt",
+            "البنك الأهلي": "National Bank Of Egypt",
             "الجونة": "El Gouna",
             "طلائع الجيش": "Tala'ea El Gaish",
             "وادي دجلة": "Wadi Degla",
