@@ -2008,7 +2008,6 @@ def normalize_display_team_name(name, fallback=None, max_length=14):
         "الاتحاد السكندري": "Al Ittihad Alexandria",
         "المقاولون العرب": "Arab Contractors",
         "سيراميكا كليوباترا": "Ceramica Cleopatra",
-        "الشرقية إنبي": "ENPPI",
     }
     candidate = arabic_team_aliases.get(candidate, candidate)
 
