@@ -206,7 +206,9 @@ _SE_NAME_ALIASES = {
     "NGA": ("NPFL",),
     "RWA": ("Premier League",),
     "SEN": ("Ligue 1", "Ligue 1 Sénégal", "Ligue 1 Sénégal 2026/2027"),
-    # Prefer the stable, unseasoned canonical catalogue entry when both it and\n    # the season-labelled duplicate are present.\n    "ZAF": ("Betway Premiership", "Betway Premiership 2026/27", "Premiership"),
+    # Prefer the stable, unseasoned canonical catalogue entry when both it and
+    # the season-labelled duplicate are present.
+    "ZAF": ("Betway Premiership", "Betway Premiership 2026/27", "Premiership"),
     "TZA": ("Ligi Kuu Bara", "NBC Premier League", "NBC Premier League 2026/27"),
     "UGA": ("Premier League",),
     "ZMB": ("Super League",),
