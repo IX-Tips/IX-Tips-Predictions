@@ -168,7 +168,7 @@
   </style>
   <link rel="stylesheet" href="{% static 'css/ix-design-system.css' %}">
 </head>
-<body class="{% block body_class %}{% endblock %}" style="background: var(--bg-primary) !important; color: var(--text-primary); transition: background-color 0.3s ease, color 0.3s ease;" data-bs-theme="light">
+<body class="{% block body_class %}{% endblock %}" data-bs-theme="light">
 
 <div class="top-navbar">
   <div class="d-flex align-items-center gap-2">
@@ -277,7 +277,7 @@
 </footer>
 
 <!-- Mobile bottom nav -->
-<nav class="mobile-bottom-nav" style="display:none; position:fixed; bottom:0; left:0; right:0; z-index:600; background:var(--card-bg,#fff); border-top:1px solid var(--border-color,#e2e8f0); padding:6px 0 env(safe-area-inset-bottom,6px); justify-content:space-around; align-items:center;">
+<nav class="mobile-bottom-nav" aria-label="Primary navigation">
   <a href="{% url 'predictions_view' %}" class="bnav-link {% if request.resolver_match.url_name == 'predictions_view' %}active{% endif %}"><i class='bx bx-football'></i>Predictions</a>
   <a href="{% url 'top_picks' %}" class="bnav-link {% if request.resolver_match.url_name == 'top_picks' %}active{% endif %}"><i class='bx bxs-star'></i>Top Picks</a>
   <a href="{% url 'correct_score' %}" class="bnav-link {% if request.resolver_match.url_name == 'correct_score' %}active{% endif %}"><i class='bx bx-target-lock'></i>Score</a>
