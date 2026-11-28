@@ -1998,6 +1998,24 @@ def normalize_display_team_name(name, fallback=None, max_length=14):
     if not candidate:
         return ""
 
+    # Verified English display aliases for teams commonly returned in Arabic.
+    # This is presentation-only: stored/source names remain unchanged.
+    arabic_team_aliases = {
+        "البنك الأهلي": "National Bank of Egypt",
+        "الجونة": "El Gouna",
+        "طلائع الجيش": "Tala'ea El Gaish",
+        "وادي دجلة": "Wadi Degla",
+        "الاتحاد السكندري": "Al Ittihad Alexandria",
+        "المقاولون العرب": "Arab Contractors",
+        "سيراميكا كليوباترا": "Ceramica Cleopatra",
+        "الشرقية إنبي": "ENPPI",
+    }
+    candidate = arabic_team_aliases.get(candidate, candidate)
+
+    # Do not expose Arabic-script names in UI when no verified alias exists.
+    if re.search(r"[\\u0600-\\u06FF]", candidate):
+        candidate = "Team"
+
     candidate = re.sub(r"\s+", " ", candidate.replace(".", " ")).strip()
     replacements = {
         "United": "Utd",
