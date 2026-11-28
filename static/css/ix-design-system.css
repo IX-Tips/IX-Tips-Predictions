@@ -616,11 +616,11 @@ button, input, select, textarea { font: inherit; }
   border: 1px solid var(--ix-border);
   border-radius: 16px;
   background: var(--ix-surface);
-  box-shadow: var(--ix-shadow-sm);
+  box-shadow: var(--ix-shadow);
 }
 .fixture-card {
   padding: 20px;
-  box-shadow: var(--ix-shadow-sm);
+  box-shadow: var(--ix-shadow);
   backdrop-filter: none;
 }
 .fixture-card::before { width: 3px; opacity: .75; }
@@ -652,7 +652,7 @@ button, input, select, textarea { font: inherit; }
 .action-row button:hover { border-color: var(--ix-accent); color: var(--ix-text); }
 .category-grid { grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 12px; }
 .category-card { padding: 16px; box-shadow: none; }
-.category-card:hover { transform: translateY(-2px); box-shadow: var(--ix-shadow-sm); }
+.category-card:hover { transform: translateY(-2px); box-shadow: var(--ix-shadow); }
 .category-card.active { background: var(--ix-surface-muted); border-color: var(--ix-accent); }
 .category-title { font-family: var(--ix-display); font-size: .94rem; letter-spacing: -.02em; }
 .category-description { color: var(--ix-muted); line-height: 1.55; }
@@ -759,7 +759,7 @@ button, input, select, textarea { font: inherit; }
   border: 1px solid var(--ix-border);
   border-radius: 16px;
   background: var(--ix-surface);
-  box-shadow: var(--ix-shadow-sm);
+  box-shadow: var(--ix-shadow);
   backdrop-filter: none;
 }
 .combo-card { padding: 16px; }
@@ -879,7 +879,7 @@ button, input, select, textarea { font: inherit; }
   border: 1px solid var(--ix-border);
   border-radius: 14px;
   background: var(--ix-surface);
-  box-shadow: var(--ix-shadow-sm);
+  box-shadow: var(--ix-shadow);
 }
 .ix-results-page form label { color: var(--ix-muted); font-size: .72rem; font-weight: 750; }
 .ix-results-page form input,
