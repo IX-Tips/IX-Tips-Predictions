@@ -198,3 +198,26 @@ class HighScoringScorelineTests(TestCase):
         scores = {item["score"] for item in scorelines}
         self.assertIn("3-3", scores)
         self.assertIn("3-2", scores)
+
+
+class TeamDisplayAliasTests(TestCase):
+    def test_verified_arabic_aliases_are_displayed_in_english(self):
+        cases = {
+            "البنك الأهلي": "National Bank Of Egypt",
+            "الجونة": "El Gouna",
+            "طلائع الجيش": "Tala'ea El Gaish",
+            "وادي دجلة": "Wadi Degla",
+            "الاتحاد السكندري": "Al Ittihad Alexandria",
+            "المقاولون العرب": "Arab Contractors",
+            "سيراميكا كليوباترا": "Ceramica Cleopatra",
+        }
+        for original, expected in cases.items():
+            with self.subTest(original=original):
+                self.assertEqual(normalize_display_team_name(original, max_length=40), expected)
+
+    def test_unmapped_arabic_name_does_not_leak_arabic_script(self):
+        result = normalize_display_team_name("اسم فريق غير معروف", max_length=40)
+        self.assertFalse(any(0x0600 <= ord(char) <= 0x06FF for char in result))
+
+    def test_english_team_name_behavior_is_preserved(self):
+        self.assertEqual(normalize_display_team_name("Manchester United"), "Manchester Utd")
