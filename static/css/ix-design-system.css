@@ -386,3 +386,6 @@ button, input, select, textarea { font: inherit; }
   border-radius: 12px !important;
 }
 .login-btn:hover { background: #b9f17a !important; box-shadow: 0 10px 24px rgba(168,230,91,.16) !important; }
+
+/* Sidebar toggle remains aligned when the admin rail is collapsed. */
+#sidebar.hide #sidebar-toggle { left: 76px; }
