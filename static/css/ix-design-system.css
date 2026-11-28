@@ -399,3 +399,148 @@ button, input, select, textarea { font: inherit; }
   font-weight: 800;
   letter-spacing: .14em;
 }
+
+/* Match predictions — readable fixture rows on desktop and compact match cards on mobile */
+.predictions-grid {
+  border-radius: 18px;
+  overflow: hidden;
+}
+.predictions-grid .grid-header,
+.predictions-grid .grid-row {
+  display: grid;
+  grid-template-columns: 76px minmax(112px, .8fr) minmax(240px, 2fr) 88px 112px 88px;
+  align-items: center;
+  gap: 0;
+}
+.predictions-grid .grid-header {
+  min-height: 44px;
+  padding: 0;
+  font-size: .68rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.predictions-grid .grid-row {
+  min-height: 88px;
+  padding: 5px 0;
+}
+.predictions-grid .grid-col {
+  min-width: 0;
+  padding: 10px 8px;
+  overflow: visible;
+  white-space: normal;
+  color: var(--ix-text);
+  font-size: .78rem;
+}
+.predictions-grid .date-time .time {
+  color: var(--ix-muted);
+  font-size: .76rem;
+  font-weight: 700;
+}
+.predictions-grid .competition-info { gap: 4px; }
+.predictions-grid .comp-logo { width: 20px; height: 20px; margin: 0; }
+.predictions-grid .comp-name {
+  color: var(--ix-muted);
+  font-size: .68rem;
+  line-height: 1.3;
+  text-align: center;
+}
+.predictions-grid .match-info { justify-content: center; }
+.predictions-grid .match-link {
+  justify-content: space-evenly;
+  gap: 10px;
+  color: var(--ix-text);
+}
+.predictions-grid .team-logo { width: 28px; height: 28px; margin: 0 0 4px; }
+.predictions-grid .team-name {
+  max-width: 116px;
+  color: var(--ix-text);
+  font-size: .78rem;
+  font-weight: 700;
+}
+.predictions-grid .vs-separator {
+  color: var(--ix-muted);
+  font-size: .7rem;
+}
+.predictions-grid .predicted-score-numeric {
+  font-family: var(--ix-display);
+  font-size: .9rem;
+  font-weight: 800;
+}
+.predictions-grid .winner-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: var(--ix-surface-muted) !important;
+  color: var(--ix-text) !important;
+  border: 1px solid var(--ix-border);
+}
+.predictions-grid .outcome-prediction { gap: 4px; }
+.predictions-grid .outcome-prediction .grid-col {
+  padding: 0;
+  font-size: .72rem;
+}
+.predictions-grid .actual-score-numeric {
+  color: var(--ix-muted);
+  font-size: .78rem;
+  font-weight: 700;
+}
+.predictions-grid .league-group-heading {
+  min-height: 48px;
+  padding: 10px 16px;
+  font-size: .78rem;
+  letter-spacing: .01em;
+}
+.predictions-grid .league-group-heading img { width: 22px; height: 22px; }
+@media (max-width: 767px) {
+  .predictions-grid .grid-header { display: none; }
+  .predictions-grid .grid-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 6px 10px;
+    min-height: 0;
+    padding: 14px 12px;
+  }
+  .predictions-grid .grid-row > .grid-col:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+    align-items: flex-start;
+    text-align: left;
+    padding: 2px 0;
+  }
+  .predictions-grid .grid-row > .grid-col:nth-child(2) {
+    grid-column: 2;
+    grid-row: 1;
+    align-items: flex-end;
+    text-align: right;
+    padding: 2px 0;
+  }
+  .predictions-grid .grid-row > .grid-col:nth-child(3) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: center;
+    padding: 10px 0;
+  }
+  .predictions-grid .grid-row > .grid-col:nth-child(4) {
+    grid-column: 1;
+    grid-row: 3;
+    align-items: flex-start;
+    text-align: left;
+    padding: 4px 0;
+  }
+  .predictions-grid .grid-row > .grid-col:nth-child(5) {
+    grid-column: 2;
+    grid-row: 3;
+    flex-direction: row;
+    justify-content: flex-end;
+    padding: 4px 0;
+  }
+  .predictions-grid .grid-row > .grid-col:nth-child(6) {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    align-items: flex-start;
+    text-align: left;
+    padding: 0;
+  }
+  .predictions-grid .team-name { max-width: 110px; font-size: .76rem; }
+  .predictions-grid .team-logo { width: 30px; height: 30px; }
+  .predictions-grid .league-group-heading { padding: 10px 12px; }
+}
