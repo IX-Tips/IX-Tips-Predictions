@@ -389,3 +389,13 @@ button, input, select, textarea { font: inherit; }
 
 /* Sidebar toggle remains aligned when the admin rail is collapsed. */
 #sidebar.hide #sidebar-toggle { left: 76px; }
+
+.admin-brand-label {
+  display: block;
+  margin-top: 3px;
+  color: var(--ix-muted);
+  font-family: var(--ix-font);
+  font-size: .58rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+}
