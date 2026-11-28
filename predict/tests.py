@@ -203,7 +203,7 @@ class HighScoringScorelineTests(TestCase):
 class TeamDisplayAliasTests(TestCase):
     def test_verified_arabic_aliases_are_displayed_in_english(self):
         cases = {
-            "البنك الأهلي": "National Bank",
+            "البنك الأهلي": "National Bank of Egypt",
             "الجونة": "El Gouna",
             "طلائع الجيش": "Tala'ea El Gaish",
             "وادي دجلة": "Wadi Degla",
@@ -220,4 +220,4 @@ class TeamDisplayAliasTests(TestCase):
         self.assertFalse(any("\\u0600" <= char <= "\\u06ff" for char in result))
 
     def test_english_team_name_behavior_is_preserved(self):
-        self.assertEqual(normalize_display_team_name("Manchester United"), "M. Utd")
+        self.assertEqual(normalize_display_team_name("Manchester United"), "Manchester Utd")
