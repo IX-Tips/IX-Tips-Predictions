@@ -217,7 +217,7 @@ class TeamDisplayAliasTests(TestCase):
 
     def test_unmapped_arabic_name_does_not_leak_arabic_script(self):
         result = normalize_display_team_name("اسم فريق غير معروف", max_length=40)
-        self.assertFalse(any("\\u0600" <= char <= "\\u06ff" for char in result))
+        self.assertFalse(any(0x0600 <= ord(char) <= 0x06FF for char in result))
 
     def test_english_team_name_behavior_is_preserved(self):
         self.assertEqual(normalize_display_team_name("Manchester United"), "Manchester Utd")
