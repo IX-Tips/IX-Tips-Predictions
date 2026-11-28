@@ -332,3 +332,57 @@ button, input, select, textarea { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* Brand and identity */
+.ix-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--ix-text);
+  text-decoration: none;
+  font-family: var(--ix-display);
+  font-weight: 800;
+  letter-spacing: -.035em;
+  font-size: 1.02rem;
+}
+.ix-brand:hover { color: var(--ix-text); opacity: .88; }
+.ix-brand-mark {
+  width: 36px;
+  height: 36px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--ix-accent);
+  color: var(--ix-accent-ink);
+  font-size: 1.25rem;
+}
+.ix-brand-copy { display: flex; flex-direction: column; line-height: 1.1; }
+.ix-brand-copy small {
+  margin-top: 4px;
+  color: var(--ix-muted);
+  font-family: var(--ix-font);
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.login-wrap { max-width: 440px; }
+.login-brand .brand-icon {
+  background: var(--ix-accent) !important;
+  color: var(--ix-accent-ink) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 12px 28px rgba(168,230,91,.18) !important;
+}
+.login-brand h1 { font-family: var(--ix-display); letter-spacing: -.04em; }
+.login-card {
+  border-radius: 22px !important;
+  border-color: rgba(148,163,184,.22) !important;
+  box-shadow: 0 26px 70px rgba(0,0,0,.28) !important;
+}
+.login-btn {
+  background: var(--ix-accent) !important;
+  color: var(--ix-accent-ink) !important;
+  box-shadow: none !important;
+  border-radius: 12px !important;
+}
+.login-btn:hover { background: #b9f17a !important; box-shadow: 0 10px 24px rgba(168,230,91,.16) !important; }
