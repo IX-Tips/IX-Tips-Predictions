@@ -544,3 +544,49 @@ button, input, select, textarea { font: inherit; }
   .predictions-grid .team-logo { width: 30px; height: 30px; }
   .predictions-grid .league-group-heading { padding: 10px 12px; }
 }
+
+/* Matchday overview */
+.ix-overview-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 18px;
+}
+.ix-overview-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--ix-border);
+  border-radius: 14px;
+  background: var(--ix-surface-muted);
+}
+.ix-overview-label {
+  color: var(--ix-muted);
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.ix-overview-card strong {
+  color: var(--ix-text);
+  font-family: var(--ix-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.ix-overview-date strong { font-size: 1rem; }
+.ix-overview-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--ix-muted);
+  font-size: .72rem;
+  line-height: 1.45;
+}
+@media (max-width: 767px) {
+  .ix-overview-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .ix-overview-card { padding: 12px; }
+  .ix-overview-card strong { font-size: 1.1rem; }
+  .ix-overview-date { grid-column: 1 / -1; }
+}
