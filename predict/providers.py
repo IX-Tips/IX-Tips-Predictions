@@ -1095,7 +1095,20 @@ def om_fetch_matches_by_season(competition_code, season_year):
 @_register(providers=["OF"], operation="fetch_matches_by_date")
 def of_fetch_matches_by_date(competition_code, match_date):
     from .openfootball import fetch_matches_by_date
-    return fetch_matches_by_date(competition_code, match_date)
+    matches = fetch_matches_by_date(competition_code, match_date)
+    if matches:
+        return matches
+
+    # SportsEvents24 is a verified date-scoped fallback for these senior
+    # domestic leagues. Keep OpenFootball primary so its historical/results
+    # coverage and existing team naming remain unchanged.
+    se_fallback_codes = {"EGY", "GHA", "MAR", "MWI", "SEN", "TZA", "ZAF"}
+    code = str(competition_code or "").upper()
+    if code not in se_fallback_codes:
+        return matches
+
+    from .external_fixture_providers import sportsevents_fetch_matches_by_date
+    return sportsevents_fetch_matches_by_date(code, match_date)
 
 
 @_register(providers=["OF"], operation="fetch_matches_by_season")

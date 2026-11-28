@@ -1,4 +1,5 @@
 from unittest import TestCase
+from unittest.mock import patch
 from types import SimpleNamespace
 
 import pandas as pd
@@ -131,6 +132,46 @@ class PredictionFeatureEngineeringTests(TestCase):
 
         self.assertIn("Home Team Over 1.0", top_markets)
         self.assertIn("Any Team Over 1.5", top_markets)
+
+
+
+class SportsEventsFixtureFallbackTests(TestCase):
+    @patch("predict.external_fixture_providers.sportsevents_fetch_matches_by_date")
+    @patch("predict.openfootball.fetch_matches_by_date")
+    def test_openfootball_remains_primary_when_it_has_fixtures(self, openfootball, sportsevents):
+        expected = [{"id": "OF-1"}]
+        openfootball.return_value = expected
+
+        from predict.providers import of_fetch_matches_by_date
+        result = of_fetch_matches_by_date("GHA", "2026-12-06")
+
+        self.assertEqual(result, expected)
+        sportsevents.assert_not_called()
+
+    @patch("predict.external_fixture_providers.sportsevents_fetch_matches_by_date")
+    @patch("predict.openfootball.fetch_matches_by_date", return_value=[])
+    def test_verified_competition_uses_sportsevents_when_openfootball_is_empty(
+        self, openfootball, sportsevents
+    ):
+        expected = [{"id": "SE-1"}]
+        sportsevents.return_value = expected
+
+        from predict.providers import of_fetch_matches_by_date
+        result = of_fetch_matches_by_date("GHA", "2026-12-06")
+
+        self.assertEqual(result, expected)
+        sportsevents.assert_called_once_with("GHA", "2026-12-06")
+
+    @patch("predict.external_fixture_providers.sportsevents_fetch_matches_by_date")
+    @patch("predict.openfootball.fetch_matches_by_date", return_value=[])
+    def test_unverified_competition_does_not_call_sportsevents(
+        self, openfootball, sportsevents
+    ):
+        from predict.providers import of_fetch_matches_by_date
+        result = of_fetch_matches_by_date("ALG", "2026-12-06")
+
+        self.assertEqual(result, [])
+        sportsevents.assert_not_called()
 
 
 class TeamDisplayFormattingTests(TestCase):
