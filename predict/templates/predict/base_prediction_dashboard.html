@@ -8,6 +8,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
   <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  
   {% block extra_head_links %}{% endblock %}
   <style>
     {% block page_styles %}{% endblock %}
@@ -165,12 +166,18 @@
     .bnav-link.active { color: var(--blue, #3C91E6); }
     .bnav-link:hover { color: var(--text-primary, #0f172a); }
   </style>
+  <link rel="stylesheet" href="{% static 'css/ix-design-system.css' %}">
 </head>
-<body class="{% block body_class %}{% endblock %}" style="background: var(--bg-primary) !important; color: var(--text-primary); transition: background-color 0.3s ease, color 0.3s ease;" data-bs-theme="light">
+<body class="{% block body_class %}{% endblock %}" data-bs-theme="light">
 
 <div class="top-navbar">
   <div class="d-flex align-items-center gap-2">
-    {% block navbar_left %}{% endblock %}
+    {% block navbar_left %}
+      <a href="{% url 'predictions_view' %}" class="ix-brand" aria-label="IX-Tips home">
+        <span class="ix-brand-mark"><i class='bx bx-football'></i></span>
+        <span class="ix-brand-copy">IX-Tips<small>Football intelligence</small></span>
+      </a>
+    {% endblock %}
   </div>
   <div class="d-flex align-items-center gap-3">
     <button class="theme-toggle" id="theme-toggle" title="Toggle dark/light mode">
@@ -270,7 +277,7 @@
 </footer>
 
 <!-- Mobile bottom nav -->
-<nav class="mobile-bottom-nav" style="display:none; position:fixed; bottom:0; left:0; right:0; z-index:600; background:var(--card-bg,#fff); border-top:1px solid var(--border-color,#e2e8f0); padding:6px 0 env(safe-area-inset-bottom,6px); justify-content:space-around; align-items:center;">
+<nav class="mobile-bottom-nav" aria-label="Primary navigation">
   <a href="{% url 'predictions_view' %}" class="bnav-link {% if request.resolver_match.url_name == 'predictions_view' %}active{% endif %}"><i class='bx bx-football'></i>Predictions</a>
   <a href="{% url 'top_picks' %}" class="bnav-link {% if request.resolver_match.url_name == 'top_picks' %}active{% endif %}"><i class='bx bxs-star'></i>Top Picks</a>
   <a href="{% url 'correct_score' %}" class="bnav-link {% if request.resolver_match.url_name == 'correct_score' %}active{% endif %}"><i class='bx bx-target-lock'></i>Score</a>

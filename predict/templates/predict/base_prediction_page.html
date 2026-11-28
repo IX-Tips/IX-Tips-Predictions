@@ -12,11 +12,17 @@
   <style>
     {% block page_styles %}{% endblock %}
   </style>
+  <link rel="stylesheet" href="{% static 'css/ix-design-system.css' %}">
 </head>
-<body class="{% block body_class %}{% endblock %}" style="background: var(--bg-primary) !important; color: var(--text-primary); transition: background-color 0.3s ease, color 0.3s ease;" data-bs-theme="light">
+<body class="{% block body_class %}{% endblock %}" data-bs-theme="light">
   <div class="top-navbar d-flex justify-content-between align-items-center px-3 py-2">
     <div class="d-flex align-items-center">
-      {% block navbar_left %}{% endblock %}
+      {% block navbar_left %}
+        <a href="{% url 'predictions_view' %}" class="ix-brand" aria-label="IX-Tips home">
+          <span class="ix-brand-mark"><i class='bx bx-football'></i></span>
+          <span class="ix-brand-copy">IX-Tips<small>Football intelligence</small></span>
+        </a>
+      {% endblock %}
     </div>
     <div class="d-flex align-items-center gap-3">
       <button class="theme-toggle" id="theme-toggle" title="Toggle dark/light mode">
