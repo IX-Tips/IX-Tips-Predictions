@@ -2012,7 +2012,7 @@ def normalize_display_team_name(name, fallback=None, max_length=14):
     candidate = arabic_team_aliases.get(candidate, candidate)
 
     # Do not expose Arabic-script names in UI when no verified alias exists.
-    if re.search(r"[\\u0600-\\u06FF]", candidate):
+    if any(0x0600 <= ord(char) <= 0x06FF for char in candidate):
         candidate = "Team"
 
     candidate = re.sub(r"\s+", " ", candidate.replace(".", " ")).strip()
