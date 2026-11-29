@@ -9,69 +9,40 @@
   <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
   <link rel="stylesheet" href="{% static 'css/styles.css' %}">
   {% block extra_head_links %}{% endblock %}
-  <style>
-    {% block page_styles %}{% endblock %}
-  </style>
+  <style>{% block page_styles %}{% endblock %}</style>
   <link rel="stylesheet" href="{% static 'css/ix-design-system.css' %}">
 </head>
 <body class="{% block body_class %}{% endblock %}" data-bs-theme="light">
-  <div class="top-navbar d-flex justify-content-between align-items-center px-3 py-2">
-    <div class="d-flex align-items-center">
-      {% block navbar_left %}
-        <a href="{% url 'predictions_view' %}" class="ix-brand" aria-label="IX-Tips home">
-          <span class="ix-brand-mark"><i class='bx bx-football'></i></span>
-          <span class="ix-brand-copy">IX-Tips<small>Football intelligence</small></span>
-        </a>
-      {% endblock %}
-    </div>
-    <div class="d-flex align-items-center gap-3">
-      <button class="theme-toggle" id="theme-toggle" title="Toggle dark/light mode">
-        <i class='bx bxs-moon'></i>
-        <i class='bx bx-sun'></i>
-      </button>
-      {% block navbar_right %}{% endblock %}
-    </div>
-  </div>
-
-  <div class="container-fluid py-3">
-    <div class="row g-3">
-      <div class="col-lg-2 col-md-3 sidebar-column">
-        {% block sidebar %}{% endblock %}
-      </div>
-      <div class="col-lg-10 col-md-9 content-main">
-        <div class="page-shell">
-          {% block page_header %}{% endblock %}
-          {% block page_content %}{% endblock %}
+  <div class="ix-app">
+    <aside class="ix-rail">
+      <a href="{% url 'predictions_view' %}" class="ix-rail-brand" aria-label="IX-Tips"><i class='bx bx-football'></i></a>
+      <div class="ix-rail-nav">{% block sidebar %}{% endblock %}</div>
+      <div class="ix-rail-footer"><a href="https://www.buymeacoffee.com/santos1252" title="Support IX-Tips" target="_blank" rel="noopener noreferrer"><i class='bx bxs-coffee'></i></a></div>
+    </aside>
+    <main class="ix-main">
+      <header class="ix-topbar">
+        <div class="ix-topbar-title"><span class="ix-brand-word">IX-Tips</span><span class="ix-topbar-divider"></span><span class="ix-topbar-tag">Football intelligence</span></div>
+        <div class="ix-topbar-actions">
+          <a class="ix-topbar-link" href="{% url 'predictions_view' %}"><i class='bx bx-football'></i><span>Fixtures</span></a>
+          <button class="theme-toggle" id="theme-toggle" title="Toggle dark/light mode" aria-label="Toggle theme"><i class='bx bxs-moon'></i><i class='bx bx-sun'></i></button>
+          {% block navbar_right %}{% endblock %}
         </div>
+      </header>
+      <div class="ix-content">
+        {% block page_header %}{% endblock %}
+        {% block page_content %}{% endblock %}
       </div>
-    </div>
+      <footer class="ix-footer">Fixtures and results from supplemental open sources, used with attribution for non-commercial purposes.</footer>
+    </main>
   </div>
-
-<footer class="text-center py-3 px-3" style="font-size:0.75rem;color:var(--text-secondary,#64748b);">
-  Supplemental football fixtures and results for selected competitions:
-  <a href="https://github.com/oladeeayo/open-matchday" target="_blank" rel="noopener noreferrer">open-matchday</a>.
-  Daily, non-live data; used with attribution for non-commercial purposes.
-</footer>
-
   <script>
     (function() {
-      function applyTheme(isDark) {
-        document.body.classList.toggle('dark', isDark);
-        localStorage.setItem('theme', isDark ? 'dark' : 'light');
-      }
-
-      const savedTheme = localStorage.getItem('theme');
-      applyTheme(savedTheme === 'dark');
-
+      function applyTheme(isDark) { document.body.classList.toggle('dark', isDark); localStorage.setItem('theme', isDark ? 'dark' : 'light'); }
+      applyTheme(localStorage.getItem('theme') === 'dark');
       const themeToggle = document.getElementById('theme-toggle');
-      if (themeToggle) {
-        themeToggle.addEventListener('click', function () {
-          applyTheme(!document.body.classList.contains('dark'));
-        });
-      }
+      if (themeToggle) themeToggle.addEventListener('click', function() { applyTheme(!document.body.classList.contains('dark')); });
     })();
   </script>
-
   {% block extra_scripts %}{% endblock %}
 </body>
 </html>
