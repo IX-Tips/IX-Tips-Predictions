@@ -1140,12 +1140,12 @@ body.dark .ix-results-table td{border-color:#2b382d!important;color:#e9f1e9}
 @media(max-width:850px){#sidebar{max-width:85vw}#content main{padding:12px!important}}
 @media(prefers-reduced-motion:reduce){.ix-matchday-app *,#sidebar *{transition:none!important;animation:none!important}}
 
-/* Prediction verification semantics: result chip verifies 1/X/2; scoreline only rewards exact hits */
-.ix-md-center .winner-circle.tip-result--correct{background:#16a34a!important;color:#fff!important;border:0!important}
-.ix-md-center .winner-circle.tip-result--incorrect{background:#dc2626!important;color:#fff!important;border:0!important}
-.ix-md-center .winner-circle.tip-result--pending{background:#2563eb!important;color:#fff!important;border:0!important}
-.ix-md-center .predicted-score-numeric .predicted-score-value{color:#27332a!important}
-.ix-md-center .actual-score-numeric .actual-score-value{color:#27332a!important;font-weight:700}
-.ix-md-center .actual-score-numeric .actual-score--correct{color:#16a34a!important}
-body.dark .ix-md-center .predicted-score-numeric .predicted-score-value,body.dark .ix-md-center .actual-score-numeric .actual-score-value{color:#e9f1e9!important}
-body.dark .ix-md-center .actual-score-numeric .actual-score--correct{color:#4ade80!important}
+/* Prediction verification semantics (global selectors: this template is not wrapped in .ix-md-center). */
+.grid-row .winner-circle.tip-result--correct{background:#16a34a!important;color:#fff!important;border:0!important}
+.grid-row .winner-circle.tip-result--incorrect{background:#dc2626!important;color:#fff!important;border:0!important}
+.grid-row .winner-circle.tip-result--pending{background:#2563eb!important;color:#fff!important;border:0!important}
+.grid-row .predicted-score-numeric .predicted-score-value{color:inherit!important;background:transparent!important;border:0!important}
+.grid-row .actual-score-numeric .actual-score-value{color:inherit!important;font-weight:700!important}
+.grid-row .actual-score-numeric .actual-score--correct{color:#16a34a!important}
+body.dark .grid-row .predicted-score-numeric .predicted-score-value,body.dark .grid-row .actual-score-numeric .actual-score-value{color:inherit!important}
+body.dark .grid-row .actual-score-numeric .actual-score--correct{color:#4ade80!important}
