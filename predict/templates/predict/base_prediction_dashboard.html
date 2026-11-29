@@ -169,105 +169,91 @@
   <link rel="stylesheet" href="{% static 'css/ix-design-system.css' %}">
 </head>
 <body class="{% block body_class %}{% endblock %}" data-bs-theme="light">
-
-<div class="top-navbar">
-  <div class="d-flex align-items-center gap-2">
-    {% block navbar_left %}
-      <a href="{% url 'predictions_view' %}" class="ix-brand" aria-label="IX-Tips home">
-        <span class="ix-brand-mark"><i class='bx bx-football'></i></span>
-        <span class="ix-brand-copy">IX-Tips<small>Football intelligence</small></span>
-      </a>
-    {% endblock %}
-  </div>
-  <div class="d-flex align-items-center gap-3">
-    <button class="theme-toggle" id="theme-toggle" title="Toggle dark/light mode">
-      <i class='bx bxs-moon'></i>
-      <i class='bx bx-sun'></i>
-    </button>
-    {% block navbar_right %}{% endblock %}
-  </div>
+<style>
+/* Purpose-built dashboard shell; legacy dashboard styles intentionally superseded */
+.ix-matchday-app{min-height:100vh;background:#f5f7f4;color:#172019}
+.ix-md-header{height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:#fff;border-bottom:1px solid #e4e9e3;position:sticky;top:0;z-index:90}
+.ix-md-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#172019;font-weight:900;font-size:20px;letter-spacing:-.04em}
+.ix-md-brand-icon{width:42px;height:42px;border-radius:14px;background:#b8ef55;display:grid;place-items:center;font-size:24px}
+.ix-md-brand span small{display:block;color:#7b877e;font-size:10px;font-weight:600;letter-spacing:.04em}
+.ix-md-header-right{display:flex;align-items:center;gap:14px}
+.ix-md-header-right a{color:#49554b;text-decoration:none;font-size:13px}
+.ix-md-layout{display:grid;grid-template-columns:225px minmax(0,1fr) 270px;gap:24px;max-width:1800px;margin:auto;padding:26px}
+.ix-md-nav{position:sticky;top:94px;height:calc(100vh - 112px);overflow:auto}
+.ix-md-nav .sidebar-panel{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+.ix-md-nav .sidebar-title{padding:18px 8px 7px!important;font-size:10px!important;letter-spacing:.12em!important;color:#879188!important}
+.ix-md-nav .sidebar-divider{display:none}
+.ix-md-nav .bmc-link{margin:0 0 14px!important}
+.ix-md-nav .bmc-link img{max-height:36px;width:auto}
+.ix-md-nav .menu-list{gap:4px}
+.ix-md-nav .menu-link{padding:12px!important;border-radius:12px!important;font-size:13px!important;color:#657168!important;gap:12px}
+.ix-md-nav .menu-icon{font-size:18px}
+.ix-md-nav .menu-link.active{background:#dff4c4!important;color:#263a19!important}
+.ix-md-center{min-width:0}
+.ix-md-right{position:sticky;top:94px;max-height:calc(100vh - 112px);overflow:auto}
+.ix-md-center .page-shell{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+.ix-md-center .page-header{display:block;border:0;padding:0;margin-bottom:20px}
+.ix-md-center .section-title{font-size:30px;font-weight:900;letter-spacing:-.05em;color:#18221a}
+.ix-md-center .section-subtitle{font-size:13px;color:#7b877e;margin-top:6px}
+.ix-md-center .action-row{margin-top:18px;justify-content:flex-start}
+.ix-md-center #filter-form{width:100%}
+.ix-md-center .date-input{max-width:none;width:auto;background:#fff;border:1px solid #dce4da;border-radius:12px;padding:10px 14px;height:auto;color:#28332a}
+.ix-md-center .ix-overview-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}
+.ix-md-center .ix-overview-card{background:#fff;border:1px solid #e2e9df;border-radius:16px;padding:16px 18px;box-shadow:none}
+.ix-md-center .ix-overview-label{display:block;color:#7b877e;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.ix-md-center .ix-overview-card strong{display:block;margin-top:8px;font-size:26px;font-weight:900;color:#18221a;letter-spacing:-.04em}
+.ix-md-center .ix-overview-note{grid-column:1/-1;margin:0;padding:12px 14px;border-radius:12px;background:#eaf1e5;color:#687568;font-size:12px}
+.ix-md-center .predictions-grid{background:transparent;border:0;box-shadow:none;overflow:visible}
+.ix-md-center .grid-header{display:none}
+.ix-md-center .league-group-heading{border:0;background:transparent;padding:20px 4px 10px;font-size:14px;color:#18221a}
+.ix-md-center .league-group-heading small{margin-left:auto}
+.ix-md-center .grid-row{display:grid;grid-template-columns:75px minmax(0,1fr) 90px 100px 70px;align-items:center;gap:10px;background:#fff;border:1px solid #e5eae2;border-radius:16px;margin-bottom:10px;padding:15px 12px;box-shadow:0 2px 8px rgba(20,30,20,.025)}
+.ix-md-center .grid-col{padding:4px;white-space:normal;overflow:visible}
+.ix-md-center .grid-col:nth-child(1){grid-column:1;flex:none}
+.ix-md-center .grid-col:nth-child(2){display:none}
+.ix-md-center .grid-col:nth-child(3){grid-column:2;flex:none}
+.ix-md-center .grid-col:nth-child(4){grid-column:3;flex:none}
+.ix-md-center .grid-col:nth-child(5){grid-column:4;flex:none}
+.ix-md-center .grid-col:nth-child(6){grid-column:5;flex:none}
+.ix-md-center .match-link{justify-content:space-between;gap:8px}
+.ix-md-center .match-info .team-display{flex:1}
+.ix-md-center .match-info .team-name{max-width:120px;font-weight:700}
+.ix-md-center .team-logo{width:34px;height:34px;object-fit:contain}
+.ix-md-center .date-time .time{font-size:12px;color:#778278}
+.ix-md-center .predicted-score-value,.ix-md-center .grid-col:nth-child(4){font-size:14px;font-weight:800}
+.ix-md-center .winner-circle{width:34px;height:34px;font-size:12px;background:#b8ef55!important;color:#1a2710!important}
+.ix-md-center .outcome-prediction{padding:0}
+.ix-md-center .outcome-prediction .Odds{font-size:12px;color:#778278}
+.ix-md-right .sidebar-right{background:#fff!important;border:1px solid #e4e9e3!important;border-radius:18px!important;padding:16px!important;box-shadow:none!important}
+.ix-md-right h5{font-size:14px;font-weight:800;color:#18221a}
+.ix-md-right .table{font-size:12px;color:#29332b}
+.ix-md-right .team-logo{width:22px;height:22px}
+.ix-md-right .league-table-header th{background:#f1f4ef;color:#7b877e;font-size:10px;text-transform:uppercase}
+.ix-md-footer{padding:18px 26px;color:#9aa49b;font-size:11px}
+body.dark .ix-matchday-app{background:#101612;color:#e9f1e9}
+body.dark .ix-md-header,body.dark .ix-md-center .ix-overview-card,body.dark .ix-md-center .grid-row,body.dark .ix-md-right .sidebar-right{background:#1b241d!important;border-color:#2b382d!important}
+body.dark .ix-md-center .section-title,body.dark .ix-md-center .league-group-heading,body.dark .ix-md-center .ix-overview-card strong,body.dark .ix-md-brand,body.dark .ix-md-right h5{color:#e9f1e9}
+body.dark .ix-md-center .date-input{background:#1b241d;color:#e9f1e9;border-color:#2b382d}
+body.dark .ix-md-center .ix-overview-note{background:#26352a;color:#b7c6b8}
+@media(max-width:1200px){.ix-md-layout{grid-template-columns:190px minmax(0,1fr);}.ix-md-right{display:none}}
+@media(max-width:850px){.ix-md-layout{grid-template-columns:minmax(0,1fr);padding:18px}.ix-md-nav{position:static;height:auto;overflow:visible}.ix-md-nav .sidebar-panel{background:#fff!important;border:1px solid #e4e9e3!important;border-radius:16px!important;padding:10px!important}.ix-md-nav .menu-list{display:flex;flex-wrap:wrap}.ix-md-nav .menu-link{width:auto}.ix-md-center .ix-overview-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.ix-md-center .ix-overview-date{grid-column:1/-1}.ix-md-center .grid-row{grid-template-columns:60px minmax(0,1fr) 80px 85px}.ix-md-center .grid-col:nth-child(6){display:none}}
+@media(max-width:560px){.ix-md-header{padding:0 14px;height:60px}.ix-md-layout{padding:12px}.ix-md-nav .menu-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.ix-md-nav .sidebar-title{display:none}.ix-md-nav .bmc-link{display:none}.ix-md-center .section-title{font-size:24px}.ix-md-center .action-row form{display:flex;flex-direction:column;width:100%}.ix-md-center .date-input{width:100%!important}.ix-md-center .grid-row{grid-template-columns:1fr 1fr;padding:13px;gap:4px}.ix-md-center .grid-col:nth-child(1){grid-column:1}.ix-md-center .grid-col:nth-child(3){grid-column:1/-1;grid-row:2}.ix-md-center .grid-col:nth-child(4){grid-column:1}.ix-md-center .grid-col:nth-child(5){grid-column:2}.ix-md-center .grid-col:nth-child(6){display:none}.ix-md-center .match-link{gap:4px}.ix-md-center .match-info .team-name{font-size:11px;max-width:100px}.ix-md-center .team-logo{width:30px;height:30px}.ix-md-center .ix-overview-strip{grid-template-columns:1fr 1fr}.ix-md-center .ix-overview-card strong{font-size:22px}}
+</style>
+<div class="ix-matchday-app">
+<header class="ix-md-header">
+  <a href="{% url 'predictions_view' %}" class="ix-md-brand"><div class="ix-md-brand-icon"><i class='bx bx-football'></i></div><span>IX-Tips<small>Football intelligence</small></span></a>
+  <div class="ix-md-header-right"><a href="{% url 'top_picks' %}">Top picks</a><button class="theme-toggle" id="theme-toggle" title="Toggle theme"><i class='bx bxs-moon'></i><i class='bx bx-sun'></i></button>{% block navbar_right %}{% endblock %}</div>
+</header>
+<div class="ix-md-layout">
+<aside class="ix-md-nav">{% block left_sidebar %}{% endblock %}</aside>
+<section class="ix-md-center"><div class="page-shell">{% block page_header %}{% endblock %}{% block page_content %}{% endblock %}</div></section>
+<aside class="ix-md-right">{% block right_sidebar %}{% endblock %}</aside>
 </div>
-
-<!-- Left sidebar toggle -->
-<button id="menu-toggle" title="Toggle menu" aria-label="Toggle menu">
-  <i class='bx bx-chevron-left' id="menu-toggle-icon"></i>
-</button>
-
-<!-- League table toggle -->
-<button id="league-toggle" title="Expand league table" aria-label="Toggle league table">
-  <i class='bx bx-chevron-left' id="league-toggle-icon"></i>
-</button>
-
-<div class="dash-row" id="dash-row">
-
-  <div class="dash-left" id="dash-left">
-    {% block left_sidebar %}{% endblock %}
-  </div>
-
-  <div class="dash-center">
-    <div class="page-shell">
-      {% block page_header %}{% endblock %}
-      {% block page_content %}{% endblock %}
-    </div>
-  </div>
-
-  <div class="dash-right">
-    {% block right_sidebar %}{% endblock %}
-  </div>
-
+<footer class="ix-md-footer">Supplemental fixture sources, attributed for non-commercial use. <a href="https://github.com/oladeeayo/open-matchday" target="_blank" rel="noopener noreferrer">open-matchday</a>.</footer>
 </div>
-
 <script>
-(function() {
-  /* Theme */
-  function applyTheme(isDark) {
-    document.body.classList.toggle('dark', isDark);
-    localStorage.setItem('theme', isDark ? 'dark' : 'light');
-  }
-  applyTheme(localStorage.getItem('theme') === 'dark');
-  var themeToggle = document.getElementById('theme-toggle');
-  if (themeToggle) {
-    themeToggle.addEventListener('click', function() {
-      applyTheme(!document.body.classList.contains('dark'));
-    });
-  }
-
-  document.addEventListener('DOMContentLoaded', function() {
-    var row     = document.getElementById('dash-row');
-    var leftBtn = document.getElementById('menu-toggle');
-    var leftIcon= document.getElementById('menu-toggle-icon');
-    if (!row || !leftBtn) return;
-
-    function setLeftState(collapsed) {
-      row.classList.toggle('menu-collapsed', collapsed);
-      leftBtn.classList.toggle('sidebar-collapsed', collapsed);
-      if (leftIcon) leftIcon.className = collapsed ? 'bx bx-chevron-right' : 'bx bx-chevron-left';
-      localStorage.setItem('dashMenuState', collapsed ? '1' : '0');
-    }
-    setLeftState(localStorage.getItem('dashMenuState') !== '0');
-    leftBtn.addEventListener('click', function() {
-      setLeftState(!row.classList.contains('menu-collapsed'));
-    });
-
-    /* ── League table toggle ── */
-    var leagueBtn  = document.getElementById('league-toggle');
-    var leagueIcon = document.getElementById('league-toggle-icon');
-    if (leagueBtn) {
-      function setLeagueState(expanded) {
-        row.classList.toggle('league-expanded', expanded);
-        leagueBtn.classList.toggle('league-expanded', expanded);
-        if (leagueIcon) leagueIcon.className = expanded ? 'bx bx-chevron-right' : 'bx bx-chevron-left';
-        localStorage.setItem('ltExpanded', expanded ? '1' : '0');
-      }
-      setLeagueState(localStorage.getItem('ltExpanded') === '1');
-      leagueBtn.addEventListener('click', function() {
-        setLeagueState(!row.classList.contains('league-expanded'));
-      });
-    }
-  });
-})();
+(function(){function applyTheme(d){document.body.classList.toggle('dark',d);localStorage.setItem('theme',d?'dark':'light')}applyTheme(localStorage.getItem('theme')==='dark');var b=document.getElementById('theme-toggle');if(b)b.addEventListener('click',function(){applyTheme(!document.body.classList.contains('dark'))})})();
 </script>
-
 {% block extra_scripts %}{% endblock %}
 
 <footer class="text-center py-3 px-3" style="font-size:0.75rem;color:var(--text-secondary,#64748b);">
