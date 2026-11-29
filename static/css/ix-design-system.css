@@ -1108,3 +1108,34 @@ body.dark .ix-md-center .top-picks-table td,body.dark .ix-md-center table.table 
 body.dark .ix-md-center .category-card.active{background:#293923!important;border-color:#536c40!important}
 body.dark .ix-md-center .category-title,body.dark .ix-md-center .summary-value,body.dark .ix-md-center .saved-leg-fixture,body.dark .ix-md-center .team-name{color:#e9f1e9}
 @media(max-width:560px){.ix-md-center .fixture-card,.ix-md-center .combo-card,.ix-md-center .summary-card,.ix-md-center .control-box,.ix-md-center .saved-slip-card,.ix-md-center .category-card{padding:14px}.ix-md-center .controls-grid,.ix-md-center .summary-grid,.ix-md-center .view-summary-grid,.ix-md-center .category-grid{grid-template-columns:1fr}}
+
+/* V2 finishing pass: standalone screens, admin shell, common feedback and mobile */
+:root{--ix-radius:18px;--ix-line:#e2e9e1;--ix-ink:#18221a;--ix-lime:#b8ef55}
+body:not(.dark){background:#f5f7f4}
+#sidebar{background:#fff!important;border-right:1px solid #e4e9e3!important;box-shadow:none!important}
+#sidebar .brand{font-weight:900;letter-spacing:-.04em}
+#sidebar .side-menu li a{border-radius:12px;margin:3px 8px;padding:11px 12px;transition:background .15s}
+#sidebar .side-menu li.active a{background:#e8f6d9!important;color:#273b19!important}
+#content nav{background:#fff!important;border-bottom:1px solid #e4e9e3!important;box-shadow:none!important}
+#content main{background:#f5f7f4!important}
+.admin-dashboard-page .table-card,.admin-dashboard-page .card,.admin-form-card,.admin-card,.ix-results-page,.container>.card{border:1px solid #e3e9e1!important;border-radius:18px!important;box-shadow:none!important;background:#fff!important}
+.admin-dashboard-page .dashboard-table th{background:#f1f5ef;color:#738073;text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+.ix-results-page h1,.ix-results-heading h1{font-weight:900;letter-spacing:-.045em}
+.ix-results-table{border-collapse:separate;border-spacing:0 8px}
+.ix-results-table tbody tr{background:#fff}
+.ix-results-table td{border-top:1px solid #e3e9e1;border-bottom:1px solid #e3e9e1;padding:14px}
+.ix-results-table td:first-child{border-left:1px solid #e3e9e1;border-radius:12px 0 0 12px}
+.ix-results-table td:last-child{border-right:1px solid #e3e9e1;border-radius:0 12px 12px 0}
+body.dark #sidebar,body.dark #content nav,body.dark .admin-dashboard-page .table-card,body.dark .admin-dashboard-page .card,body.dark .admin-form-card,body.dark .admin-card,body.dark .ix-results-page,body.dark .container>.card{background:#1b241d!important;border-color:#2b382d!important}
+body.dark #content main{background:#101612!important}
+body.dark .ix-results-table tbody tr{background:#1b241d}
+body.dark .ix-results-table td{border-color:#2b382d!important;color:#e9f1e9}
+.ix-matchday-app button,.ix-matchday-app a.btn,.ix-matchday-app .btn,.admin-dashboard-page .btn{border-radius:11px}
+.ix-matchday-app .btn-primary,.admin-dashboard-page .btn-primary{background:#263b20;border-color:#263b20}
+.ix-matchday-app .btn-primary:hover,.admin-dashboard-page .btn-primary:hover{background:#36532b;border-color:#36532b}
+.ix-matchday-app .alert,.admin-dashboard-page .alert{border-radius:14px}
+.ix-matchday-app .pagination,.admin-dashboard-page .pagination{gap:5px}
+.ix-matchday-app .pagination .page-link{border-radius:9px}
+.ix-matchday-app img{max-width:100%}
+@media(max-width:850px){#sidebar{max-width:85vw}#content main{padding:12px!important}}
+@media(prefers-reduced-motion:reduce){.ix-matchday-app *,#sidebar *{transition:none!important;animation:none!important}}
