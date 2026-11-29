@@ -1074,3 +1074,37 @@ body.dark .ix-brand-word,body.dark .ix-topbar-link{color:#f1f5f0}
 body.dark .ix-content .predictions-table tbody tr{background:#1a211b}
 body.dark .ix-content .result-pill{background:#283b22!important;border-color:#405a34!important;color:#d5f4b3!important}
 @media(max-width:767px){.ix-rail{width:58px;flex-basis:58px;padding:12px 5px}.ix-rail-brand{width:42px;height:42px}.ix-main{margin-left:58px;width:calc(100% - 58px)}.ix-topbar{height:60px;padding:0 14px}.ix-topbar-tag,.ix-topbar-divider,.ix-topbar-link span{display:none}.ix-content{padding:20px 12px}.ix-content .page-header{align-items:flex-start;flex-direction:column}.ix-content .predictions-table tbody tr{display:flex;flex-wrap:wrap;margin-bottom:10px;border-radius:15px}.ix-content .predictions-table td{padding:9px 10px!important}.ix-content .predictions-table td:nth-child(1){width:100%;font-size:12px!important}.ix-content .predictions-table td:nth-child(2){width:100%}.ix-content .predictions-table td:nth-child(3){display:none}.ix-content .predictions-table td:nth-child(4),.ix-content .predictions-table td:nth-child(5),.ix-content .predictions-table td:nth-child(6){flex:1}.ix-footer{padding:14px}.ix-rail-nav .menu-link{width:44px;height:44px}}
+
+/* V2 shared page modules across analysis, picks and toolkit screens */
+.ix-md-center .fixture-card,.ix-md-center .combo-card,.ix-md-center .summary-card,.ix-md-center .control-box,.ix-md-center .saved-slip-card,.ix-md-center .category-card,.ix-md-center .view-summary-card,.ix-md-center .top-picks-table-container,.ix-md-center .card,.ix-md-center .panel,.ix-md-center .match-card{
+ background:#fff!important;border:1px solid #e3e9e1!important;border-radius:18px!important;box-shadow:none!important;backdrop-filter:none!important;color:#19241b}
+.ix-md-center .fixture-card{padding:20px;margin:0 0 14px}
+.ix-md-center .fixture-card:before{display:none!important}
+.ix-md-center .combo-card,.ix-md-center .summary-card,.ix-md-center .control-box,.ix-md-center .saved-slip-card,.ix-md-center .category-card{padding:18px}
+.ix-md-center .controls-grid,.ix-md-center .summary-grid,.ix-md-center .view-summary-grid,.ix-md-center .category-grid{gap:12px}
+.ix-md-center .summary-metric,.ix-md-center .summary-value,.ix-md-center .summary-note{border-radius:12px}
+.ix-md-center .toolbar,.ix-md-center .group-row,.ix-md-center .view-row,.ix-md-center .toggle-row,.ix-md-center .scope-row,.ix-md-center .active-chip-row{gap:8px}
+.ix-md-center button,.ix-md-center .toolbar-button,.ix-md-center .header-button,.ix-md-center .header-link,.ix-md-center .pill-link,.ix-md-center .group-pill,.ix-md-center .scope-pill,.ix-md-center .view-pill,.ix-md-center .toggle-pill,.ix-md-center .header-actions a{border-radius:11px}
+.ix-md-center input,.ix-md-center select,.ix-md-center textarea,.ix-md-center .form-select,.ix-md-center .select-input,.ix-md-center .control-select,.ix-md-center .save-input{border:1px solid #dce5d9!important;border-radius:12px!important;min-height:42px;background:#f8faf7!important;color:#243025!important;padding:9px 12px}
+.ix-md-center .top-picks-table-container{overflow:auto}
+.ix-md-center .top-picks-table th{background:#f1f5ef!important;color:#718071!important;font-size:11px;text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid #e3e9e1}
+.ix-md-center .top-picks-table td{border-color:#edf0eb!important;padding:12px}
+.ix-md-center table.table{color:inherit}
+.ix-md-center table.table th{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#778379;background:#f1f5ef}
+.ix-md-center table.table td,.ix-md-center table.table th{border-color:#e4eae2}
+.ix-md-center .fixture-top,.ix-md-center .match-row{gap:16px}
+.ix-md-center .best-score-pill,.ix-md-center .scoreline-chip.primary{background:#e7f6d5!important;color:#35531c!important;border-color:#d5e9bd!important}
+.ix-md-center .category-card.active{background:#e8f6d9!important;border-color:#a8d27c!important}
+.ix-md-center .category-title,.ix-md-center .summary-value,.ix-md-center .saved-leg-fixture,.ix-md-center .team-name{color:#18221a}
+.ix-md-center .stats-strip,.ix-md-center .cs-stats-strip{gap:10px}
+.ix-md-center .stat-chip,.ix-md-center .cs-stat-chip{border-radius:12px;padding:10px 13px;background:#fff;border-color:#e3e9e1}
+.ix-md-center .saved-leg-row{border-radius:12px}
+.ix-md-center .saved-leg-row.correct{background:#f0f8e9!important;border-color:#c8e5ad!important}
+.ix-md-center .saved-leg-row.incorrect{background:#fff2ef!important;border-color:#f0c9bd!important}
+body.dark .ix-md-center .fixture-card,body.dark .ix-md-center .combo-card,body.dark .ix-md-center .summary-card,body.dark .ix-md-center .control-box,body.dark .ix-md-center .saved-slip-card,body.dark .ix-md-center .category-card,body.dark .ix-md-center .view-summary-card,body.dark .ix-md-center .top-picks-table-container,body.dark .ix-md-center .card,body.dark .ix-md-center .panel,body.dark .ix-md-center .match-card{background:#1b241d!important;border-color:#2b382d!important;color:#e9f1e9}
+body.dark .ix-md-center input,body.dark .ix-md-center select,body.dark .ix-md-center textarea,body.dark .ix-md-center .form-select,body.dark .ix-md-center .select-input,body.dark .ix-md-center .control-select,body.dark .ix-md-center .save-input{background:#111812!important;color:#e9f1e9!important;border-color:#2b382d!important}
+body.dark .ix-md-center .top-picks-table th,body.dark .ix-md-center table.table th{background:#253129!important;color:#aab8aa!important}
+body.dark .ix-md-center .top-picks-table td,body.dark .ix-md-center table.table td,body.dark .ix-md-center table.table th{border-color:#2b382d!important}
+body.dark .ix-md-center .category-card.active{background:#293923!important;border-color:#536c40!important}
+body.dark .ix-md-center .category-title,body.dark .ix-md-center .summary-value,body.dark .ix-md-center .saved-leg-fixture,body.dark .ix-md-center .team-name{color:#e9f1e9}
+@media(max-width:560px){.ix-md-center .fixture-card,.ix-md-center .combo-card,.ix-md-center .summary-card,.ix-md-center .control-box,.ix-md-center .saved-slip-card,.ix-md-center .category-card{padding:14px}.ix-md-center .controls-grid,.ix-md-center .summary-grid,.ix-md-center .view-summary-grid,.ix-md-center .category-grid{grid-template-columns:1fr}}
