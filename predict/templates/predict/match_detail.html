@@ -253,6 +253,68 @@
         grid-template-columns: 1fr;
       }
     }
+
+    /* Match detail refinement */
+    .container-fluid{max-width:1600px;margin:0 auto}
+    .page-shell{padding:clamp(16px,2.5vw,32px);border-radius:24px}
+    .page-header{align-items:center;border-bottom:0;padding-bottom:0;margin-bottom:20px}
+    .title{letter-spacing:-.045em;font-size:clamp(1.8rem,3vw,2.5rem)}
+    .subtitle{font-size:.9rem;line-height:1.6}
+    .hero-grid{grid-template-columns:minmax(0,1.5fr) minmax(340px,1fr);gap:16px}
+    .hero-card,.panel{border-radius:20px;box-shadow:0 5px 20px rgba(15,23,42,.045);backdrop-filter:none}
+    .hero-card{padding:clamp(20px,3vw,32px)}
+    .hero-card:before{width:4px}
+    .competition-line{font-size:.85rem;flex-wrap:wrap}
+    .matchup{justify-content:space-between;gap:18px}
+    .team-block{flex:1;min-width:0;flex-direction:column;text-align:center;gap:10px;font-size:clamp(1rem,2vw,1.3rem)}
+    .team-block span{overflow-wrap:anywhere}
+    .team-logo{width:clamp(44px,6vw,68px);height:clamp(44px,6vw,68px)}
+    .vs-chip{flex:0 0 42px}
+    .meta-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .meta-box{border-radius:14px;padding:14px}
+    .meta-label{font-size:.68rem;letter-spacing:.09em}
+    .meta-value{font-size:1rem;overflow-wrap:anywhere}
+    .section-grid{gap:16px;margin-top:16px}
+    .panel{padding:20px}
+    .panel-title{font-size:1rem;letter-spacing:-.02em}
+    .market-row,.stat-row{border-radius:14px;padding:12px 14px;align-items:center}
+    .market-name{font-size:.88rem}
+    .metric-value{font-size:1rem;font-variant-numeric:tabular-nums}
+    .reason-chip,.score-chip{border-radius:10px}
+    .score-chip.primary{font-size:.92rem;padding:8px 13px}
+    .scorer-main{border-radius:12px}
+    .alternate-chip{border-radius:10px}
+    .pill-link{border-radius:12px;min-height:40px}
+    @media(max-width:1100px){.hero-grid{grid-template-columns:1fr}}
+    @media(max-width:700px){
+      .container-fluid{padding:8px!important}
+      .page-shell{padding:14px!important;border-radius:18px}
+      .page-header{gap:10px;margin-bottom:14px}
+      .hero-grid,.section-grid{gap:12px}
+      .hero-card,.panel{padding:15px;border-radius:16px}
+      .matchup{gap:6px}
+      .team-block{font-size:.95rem}
+      .team-logo{width:42px;height:42px}
+      .vs-chip{width:34px;height:34px;flex-basis:34px;font-size:.75rem}
+      .meta-grid{gap:8px}
+      .meta-box{padding:11px;border-radius:12px}
+      .meta-value{font-size:.9rem}
+      .market-row,.stat-row{padding:10px;border-radius:12px}
+      .metric-col{min-width:76px}
+      .page-header .pill-link{width:100%}
+    }
+    /* Dark theme compatibility for the standalone detail page */
+    body.dark{background:#101612!important;color:#e9f1e9!important}
+    body.dark .page-shell,body.dark .panel,body.dark .hero-card{background:#1b241d!important;border-color:#2b382d!important;color:#e9f1e9!important;box-shadow:none}
+    body.dark .meta-box,body.dark .market-row,body.dark .stat-row,body.dark .alternate-chip{background:#111812!important;border-color:#2b382d!important;color:#e9f1e9!important}
+    body.dark .meta-label,body.dark .metric-note,body.dark .subtitle,body.dark .competition-line,body.dark .text-muted,body.dark .source-note{color:#aab8aa!important}
+    body.dark .meta-value,body.dark .market-name,body.dark .metric-value{color:#e9f1e9!important}
+    body.dark .vs-chip{background:#293923!important;color:#d5f4b3!important}
+    body.dark .score-chip,body.dark .reason-chip{background:#293923!important;color:#d5f4b3!important}
+    body.dark .score-chip.primary{background:#314a27!important;color:#d5f4b3!important}
+    body.dark .pill-link{background:#1b241d!important;color:#e9f1e9!important;border-color:#2b382d!important}
+    body.dark .scorer-main{background:#293923!important;color:#d5f4b3!important;border-color:#536c40!important}
+
   </style>
   <link rel="stylesheet" href="{% static 'css/ix-design-system.css' %}">
 </head>
