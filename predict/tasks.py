@@ -314,8 +314,3 @@ def _refresh_live_match_data_impl():
     return result
 
 
-@shared_task
-def refresh_combo_slips():
-    from .views import generate_all_combo_slips
-
-    return generate_all_combo_slips()
