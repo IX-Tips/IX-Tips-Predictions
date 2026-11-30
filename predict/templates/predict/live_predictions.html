@@ -4,61 +4,123 @@
 {% block title %}Live Predictions{% endblock %}
 
 {% block content %}
+<style>
+.live-predictions-page{max-width:1240px;margin:0 auto;padding:1.25rem 1rem 2.5rem}
+.live-predictions-page .lp-heading{display:flex;align-items:center;gap:14px;margin-bottom:1.35rem}
+.live-predictions-page .lp-heading-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:rgba(13,110,253,.11);font-size:1.45rem}
+.live-predictions-page .lp-heading h2{font-size:clamp(1.35rem,2.5vw,1.85rem);font-weight:750;letter-spacing:-.035em;margin:0}
+.live-predictions-page .lp-heading p{margin:.25rem 0 0;color:var(--bs-secondary-color,#6c757d);font-size:.92rem}
+.live-predictions-page .lp-filter-card{background:var(--bs-body-bg,#fff);border:1px solid var(--bs-border-color,#dee2e6);border-radius:16px;padding:1.15rem 1.25rem;margin-bottom:1.35rem;box-shadow:0 5px 20px rgba(20,35,55,.045)}
+.live-predictions-page .lp-filter-title{font-size:.83rem;font-weight:750;letter-spacing:.045em;text-transform:uppercase;margin-bottom:.9rem;color:var(--bs-secondary-color,#6c757d)}
+.live-predictions-page .form-group label{font-size:.83rem;font-weight:650;margin-bottom:.4rem}
+.live-predictions-page .form-group input,.live-predictions-page .form-group select{min-height:42px;border-radius:9px;width:100%;max-width:100%;padding:.45rem .7rem;border:1px solid var(--bs-border-color,#ced4da);background:var(--bs-body-bg,#fff);color:var(--bs-body-color,inherit)}
+.live-predictions-page .lp-submit{min-height:42px;padding:.55rem 1.25rem;border-radius:9px;font-weight:700;white-space:nowrap}
+.live-predictions-page .lp-results-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:1.6rem 0 .8rem}
+.live-predictions-page .lp-results-head h3{font-size:1.05rem;font-weight:750;margin:0}
+.live-predictions-page .lp-count{font-size:.78rem;font-weight:700;padding:.3rem .65rem;border-radius:999px;background:rgba(13,110,253,.1);color:var(--bs-primary,#0d6efd)}
+.live-predictions-page .lp-table-wrap{overflow-x:auto;border:1px solid var(--bs-border-color,#dee2e6);border-radius:14px;background:var(--bs-body-bg,#fff);box-shadow:0 5px 20px rgba(20,35,55,.04)}
+.live-predictions-page .lp-table{margin:0;min-width:680px}
+.live-predictions-page .lp-table thead th{background:var(--bs-tertiary-bg,#f1f3f5);font-size:.76rem;text-transform:uppercase;letter-spacing:.045em;font-weight:750;padding:.9rem .85rem;border:0;white-space:nowrap}
+.live-predictions-page .lp-table tbody td{padding:.9rem .85rem;vertical-align:middle;border-top:1px solid var(--bs-border-color,#e9ecef);font-size:.9rem}
+.live-predictions-page .lp-table tbody tr:hover{background:rgba(13,110,253,.035)}
+.live-predictions-page .lp-team{font-weight:700}
+.live-predictions-page .lp-score{display:inline-flex;align-items:center;justify-content:center;min-width:68px;padding:.35rem .65rem;border-radius:8px;background:var(--bs-tertiary-bg,#f1f3f5);font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.live-predictions-page .lp-actual{background:rgba(25,135,84,.1);color:var(--bs-success,#198754)}
+.live-predictions-page .lp-empty{padding:2rem 1rem;text-align:center;color:var(--bs-secondary-color,#6c757d);border:1px dashed var(--bs-border-color,#ced4da);border-radius:14px}
+.live-predictions-page .lp-empty strong{display:block;color:var(--bs-body-color,inherit);margin-bottom:.3rem}
+.live-predictions-page .alert{border-radius:12px}
+@media(max-width:767.98px){
+ .live-predictions-page{padding:1rem .65rem 2rem}
+ .live-predictions-page .lp-heading{align-items:flex-start}
+ .live-predictions-page .lp-heading-icon{width:42px;height:42px;border-radius:12px}
+ .live-predictions-page .lp-filter-card{padding:1rem;border-radius:13px}
+ .live-predictions-page .form-group{margin-bottom:.85rem}
+ .live-predictions-page .lp-submit{width:100%}
+ .live-predictions-page .lp-results-head{margin-top:1.25rem}
+}
+body.dark .live-predictions-page .lp-filter-card,body.dark .live-predictions-page .lp-table-wrap{background:#171f2c;border-color:#303c4d;box-shadow:none}
+body.dark .live-predictions-page .form-group input,body.dark .live-predictions-page .form-group select{background:#101824;border-color:#3a4759;color:#e7edf5}
+body.dark .live-predictions-page .lp-table thead th{background:#202b3a;color:#e7edf5}
+body.dark .live-predictions-page .lp-table tbody td{border-color:#303c4d;color:#e0e7f0}
+body.dark .live-predictions-page .lp-table tbody tr:hover{background:rgba(90,150,240,.08)}
+body.dark .live-predictions-page .lp-score{background:#263447;color:#e7edf5}
+body.dark .live-predictions-page .lp-actual{background:rgba(25,135,84,.2);color:#75d6a6}
+body.dark .live-predictions-page .lp-empty{border-color:#3a4759}
+</style>
+<div class="container-fluid live-predictions-page">
+    <div class="lp-heading">
+        <div class="lp-heading-icon" aria-hidden="true">⚽</div>
+        <div>
+            <h2>Live Match Predictions</h2>
+            <p>Generate match score predictions and compare them with recorded results.</p>
+        </div>
+    </div>
 
-
-    <div class="container">
-        <h2 class="mb-4">⚽ Live Match Predictions</h2>
-
-        <form method="post" class="mb-4">
-            {% csrf_token %}
-            <div class="form-row">
-                <div class="form-group col-md-4">
-                    {{ form.match_date.label_tag }} {{ form.match_date }}
-                </div>
-                <div class="form-group col-md-4">
-                    {{ form.competition.label_tag }} {{ form.competition }}
-                </div>
-                <div class="form-group col-md-4 d-flex align-items-end">
-                    <button type="submit" class="btn btn-primary">Predict</button>
-                </div>
+    <form method="post" class="lp-filter-card">
+        {% csrf_token %}
+        <div class="lp-filter-title">Prediction filters</div>
+        <div class="form-row">
+            <div class="form-group col-md-4">
+                {{ form.match_date.label_tag }}
+                {{ form.match_date }}
             </div>
-        </form>
+            <div class="form-group col-md-4">
+                {{ form.competition.label_tag }}
+                {{ form.competition }}
+            </div>
+            <div class="form-group col-md-4 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary lp-submit">Generate predictions</button>
+            </div>
+        </div>
+    </form>
 
-        {% if message %}
-            <div class="alert alert-info">{{ message }}</div>
-        {% endif %}
+    {% if message %}
+        <div class="alert alert-info" role="status">{{ message }}</div>
+    {% endif %}
 
-        {% if predictions %}
-            <table class="table table-bordered table-striped mt-3">
-                <thead class="thead-dark">
+    {% if predictions %}
+        <div class="lp-results-head">
+            <h3>Prediction results</h3>
+            <span class="lp-count">{{ predictions|length }} matches</span>
+        </div>
+        <div class="lp-table-wrap">
+            <table class="table lp-table">
+                <thead>
                     <tr>
                         <th>Date</th>
-                        <th>Home Team</th>
-                        <th>Away Team</th>
-                        <th>Predicted Score</th>
-                        <th>Actual Score</th>
+                        <th>Home team</th>
+                        <th>Away team</th>
+                        <th>Predicted score</th>
+                        <th>Actual score</th>
                     </tr>
                 </thead>
                 <tbody>
                     {% for pred in predictions %}
                         <tr>
-                            <td>{{ pred.match_date }}</td>
-                            <td>{{ pred.home_team }}</td>
-                            <td>{{ pred.away_team }}</td>
-                            <td>{{ pred.predicted_home_goals }} - {{ pred.predicted_away_goals }}</td>
+                            <td class="text-nowrap">{{ pred.match_date }}</td>
+                            <td class="lp-team">{{ pred.home_team }}</td>
+                            <td class="lp-team">{{ pred.away_team }}</td>
+                            <td><span class="lp-score">{{ pred.predicted_home_goals }} - {{ pred.predicted_away_goals }}</span></td>
                             <td>
                                 {% if pred.actual_home_goals != None and pred.actual_away_goals != None %}
-                                    {{ pred.actual_home_goals }} - {{ pred.actual_away_goals }}
+                                    <span class="lp-score lp-actual">{{ pred.actual_home_goals }} - {{ pred.actual_away_goals }}</span>
                                 {% else %}
-                                    <span class="text-muted">Not Available</span>
+                                    <span class="text-muted">Not available</span>
                                 {% endif %}
                             </td>
                         </tr>
                     {% endfor %}
                 </tbody>
             </table>
+        </div>
+    {% else %}
+        {% if not message %}
+            <div class="lp-empty">
+                <strong>No predictions to display yet</strong>
+                Choose a match date and competition, then generate predictions to view the results here.
+            </div>
         {% endif %}
-    </div>
-
+    {% endif %}
+</div>
 {% endblock content %}
 
