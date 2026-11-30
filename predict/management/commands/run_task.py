@@ -22,7 +22,6 @@ class Command(BaseCommand):
         "predictions",  # generate predictions for upcoming fixtures
         "training",     # cache training data for all competitions
         "odds",         # refresh odds + rebuild top picks
-        "combo",        # rebuild combo slips
         "tables",       # refresh league standings
         "metadata",     # refresh team metadata (crests, names)
         "live",         # refresh live status, scores, top picks
@@ -49,8 +48,6 @@ class Command(BaseCommand):
             tasks.cache_training_data()
         elif job == "odds":
             tasks.refresh_daily_odds_cache()
-        elif job == "combo":
-            tasks.refresh_combo_slips()
         elif job == "tables":
             tasks.refresh_all_league_tables()
         elif job == "metadata":
