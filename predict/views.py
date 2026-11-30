@@ -6,6 +6,7 @@ import os
 import re
 import json
 import logging
+import math
 import requests
 import pandas as pd
 from datetime import datetime, date, timedelta
@@ -15,7 +16,7 @@ from urllib.parse import quote, urlencode
 from django.conf import settings
 from django.core.paginator import Paginator
 from django.shortcuts import get_object_or_404, redirect, render
-from django.http import HttpResponse, HttpResponseBadRequest, JsonResponse
+from django.http import Http404, HttpResponse, HttpResponseBadRequest, JsonResponse
 from django.contrib import messages
 from django.core.cache import cache
 from django.templatetags.static import static
@@ -2278,10 +2279,25 @@ def build_match_detail_context(prediction, source=None):
         )
         market_rows, feature_snapshot = [], {}
 
-    rate_h = getattr(prediction, "predicted_home_rate", None)
-    rate_a = getattr(prediction, "predicted_away_rate", None)
-    rate_h = float(rate_h if rate_h is not None else (prediction.predicted_home_goals or 1.0))
-    rate_a = float(rate_a if rate_a is not None else (prediction.predicted_away_goals or 1.0))
+    def safe_goal_rate(value, fallback):
+        try:
+            parsed = float(value if value is not None else fallback)
+        except (TypeError, ValueError, OverflowError):
+            parsed = 1.0
+        if not math.isfinite(parsed):
+            parsed = 1.0
+        # Keep malformed/outlier stored rates from crashing Poisson scoreline
+        # generation or creating an excessively large score grid on detail GETs.
+        return min(max(parsed, 0.15), 8.0)
+
+    rate_h = safe_goal_rate(
+        getattr(prediction, "predicted_home_rate", None),
+        prediction.predicted_home_goals or 1.0,
+    )
+    rate_a = safe_goal_rate(
+        getattr(prediction, "predicted_away_rate", None),
+        prediction.predicted_away_goals or 1.0,
+    )
     scorelines = scoreline_predictions(rate_h, rate_a)
 
     scorer_row = None
@@ -3441,13 +3457,24 @@ def match_detail_view(request):
     away_team = request.GET.get("away_team")
     source = request.GET.get("from") or "predictions"
 
-    prediction = get_object_or_404(
-        MatchPrediction,
+    matching_predictions = MatchPrediction.objects.filter(
         match_date=match_date,
         competition=competition,
         home_team=home_team,
         away_team=away_team,
-    )
+    ).order_by("-pk")
+    prediction = matching_predictions.first()
+    if prediction is None:
+        raise Http404("Match prediction not found")
+
+    # Some historical imports can contain duplicate fixture rows when the
+    # provider did not supply a stable match_id. Select the newest row instead
+    # of allowing MultipleObjectsReturned to produce an HTTP 500.
+    if matching_predictions.count() > 1:
+        logger.warning(
+            "MATCH_DETAIL_DUPLICATE_FIXTURE_ROWS competition=%s date=%s home=%s away=%s selected_pk=%s",
+            competition, match_date, home_team, away_team, prediction.pk,
+        )
 
     context = build_match_detail_context(prediction, source=source)
     return render(request, "predict/match_detail.html", context)
