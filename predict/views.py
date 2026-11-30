@@ -1822,7 +1822,6 @@ TASK_PATH_TO_JOB = {
     "predict.tasks.schedule_predictions_staggered": "predictions",
     "predict.tasks.cache_training_data": "training",
     "predict.tasks.refresh_daily_odds_cache": "odds",
-    "predict.tasks.refresh_combo_slips": "combo",
     "predict.tasks.refresh_all_league_tables": "tables",
     "predict.tasks.update_metadata_task": "metadata",
     "predict.tasks.refresh_live_match_data": "live",
