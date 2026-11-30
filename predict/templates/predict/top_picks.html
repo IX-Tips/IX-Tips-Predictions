@@ -335,6 +335,58 @@
   .date-input, .select-input { max-width: 100%; width: calc(50% - 3px); }
   .toolbar { gap: 4px; }
 }
+
+/* Top Picks visual hierarchy and usability pass */
+.page-shell{padding:clamp(16px,2.2vw,28px)!important}
+.page-header{align-items:center!important;border-bottom:0!important;margin-bottom:18px!important;padding-bottom:0!important}
+.page-title{font-size:clamp(1.7rem,3vw,2.2rem)!important;letter-spacing:-.045em}
+.page-subtitle{font-size:.86rem!important;line-height:1.55;max-width:850px}
+.variant-row{gap:8px!important}
+.variant-pill{min-height:40px!important;padding:9px 15px!important;font-weight:750!important}
+.variant-pill.active{box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 15%,transparent)}
+#filter-form .toolbar{padding:12px;background:var(--card-bg);border:1px solid var(--border-color);border-radius:16px;gap:9px;margin-bottom:16px}
+#filter-form .date-input,#filter-form .select-input{min-height:40px;border-radius:11px;max-width:210px}
+#filter-form .action-pill{min-height:38px}
+.stats-strip{gap:8px!important;margin:12px 0!important}
+.stat-chip{padding:7px 12px!important;border-radius:12px!important}
+.acc-strip{padding:12px 14px!important;border-radius:14px!important;margin-bottom:16px!important}
+.top-picks-table-container{border-radius:18px!important;box-shadow:0 5px 20px var(--shadow)!important}
+.top-picks-table{width:100%!important}
+.top-picks-table thead th{position:sticky;top:72px;z-index:2;text-transform:uppercase;letter-spacing:.07em;font-size:.66rem!important;padding:13px 12px!important}
+.top-picks-table tbody td{padding:14px 12px!important;vertical-align:middle}
+.top-picks-table tbody tr:nth-child(odd){background:transparent!important}
+.top-picks-table tbody tr{transition:background .16s ease}
+.top-picks-table tbody tr:hover{background:var(--hover-bg)!important}
+.team-cell{min-width:280px!important}
+.team-cell>div:first-child{gap:10px!important}
+.team-line{gap:.5rem!important}
+.team-name{font-size:.85rem!important;font-weight:700!important}
+.fixture-divider{width:30px!important;height:30px!important;flex-basis:30px!important;background:var(--hover-bg)!important;color:var(--text-secondary)!important}
+.reason-list{gap:6px!important}
+.reason-chip{font-size:.68rem!important;padding:4px 8px!important}
+.competition-pill{padding:5px 9px!important;border-radius:10px!important}
+.metric-stack{gap:5px!important}
+.actual-score{font-variant-numeric:tabular-nums}
+.top-picks-table-container .empty-state{padding:28px!important;line-height:1.6}
+@media(max-width:768px){
+ .page-shell{padding:14px!important}
+ .page-header{align-items:flex-start!important}
+ .header-actions{width:100%!important}
+ .variant-row{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;width:100%!important;padding:2px 0 8px;scrollbar-width:thin}
+ .variant-pill{flex:0 0 auto!important}
+ #filter-form .toolbar{align-items:stretch!important;padding:10px!important}
+ #filter-form .date-input,#filter-form .select-input{width:100%!important;max-width:none!important}
+ #filter-form .toolbar-sep{display:none!important}
+ #filter-form .action-pill{flex:1 1 calc(50% - 6px);text-align:center}
+ .top-picks-table-container{border-radius:14px!important}
+ .top-picks-table thead th{top:60px}
+ .team-cell{min-width:240px!important}
+ .top-picks-table tbody td{padding:12px 9px!important}
+ .team-name{font-size:.78rem!important;white-space:normal!important}
+ .reason-list{max-width:250px}
+}
+body.dark .top-picks-table-container{box-shadow:none!important}
+
 {% endblock %}
 
 {% block left_sidebar %}
