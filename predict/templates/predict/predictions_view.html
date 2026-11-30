@@ -303,6 +303,44 @@
   }
   .confidence-text { font-size: 0.65em; }
 }
+
+/* Match Predictions UI refinement */
+.page-header{align-items:center!important}
+#filter-form{display:flex;align-items:center;gap:10px;padding:10px;background:var(--card-bg);border:1px solid var(--border-color);border-radius:16px;box-shadow:0 2px 8px var(--shadow)}
+#competition-select.date-input,#date-picker.date-input{min-height:40px;border-radius:11px;font-size:.82rem;padding:8px 12px}
+.ix-overview-strip{margin-bottom:20px!important;gap:12px!important}
+.ix-overview-card{border:1px solid var(--border-color)!important;border-radius:16px!important;box-shadow:0 3px 12px var(--shadow)!important;min-height:90px}
+.ix-overview-card strong{font-size:1.5rem!important;letter-spacing:-.04em}
+.ix-overview-note{align-self:center;font-size:.76rem!important;line-height:1.5;color:var(--text-secondary)!important}
+.predictions-grid{border-radius:20px!important}
+.predictions-grid .grid-header{position:sticky;top:72px;z-index:3;letter-spacing:.06em;text-transform:uppercase;font-size:.66rem;padding:10px 0}
+.predictions-grid .grid-row{padding:12px 4px!important;align-items:center}
+.predictions-grid .grid-row .grid-col{padding:7px 6px}
+.predictions-grid .grid-row .match-info{min-height:64px}
+.predictions-grid .grid-row .team-name{font-size:.78rem;font-weight:650;max-width:120px}
+.predictions-grid .grid-row .team-logo{width:30px;height:30px}
+.predictions-grid .grid-row .form-dot{width:14px;height:14px}
+.predictions-grid .grid-row .predicted-score-value{font-size:1rem;font-variant-numeric:tabular-nums}
+.predictions-grid .grid-row .winner-circle{width:34px;height:34px;font-size:.86rem;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.predictions-grid .grid-row .actual-score-numeric{font-size:.95rem;font-variant-numeric:tabular-nums}
+.predictions-grid .league-group-heading{position:sticky;top:114px;z-index:2;padding:12px 16px;border-top:1px solid var(--border-color)}
+.predictions-grid .league-group-heading img{width:26px;height:26px}
+.predictions-grid .league-group-heading span{font-size:.88rem}
+.predictions-grid .league-group-heading small{font-variant-numeric:tabular-nums}
+@media(max-width:768px){
+ #filter-form{width:100%;flex-direction:column;align-items:stretch}
+ #filter-form>*{width:100%!important;max-width:none!important}
+ .predictions-grid .grid-header{display:none}
+ .predictions-grid .grid-row{margin:8px!important;padding:12px!important;border:1px solid var(--border-color)!important;border-radius:16px!important;box-shadow:0 2px 8px var(--shadow)}
+ .predictions-grid .league-group-heading{position:static;border-radius:12px;margin:8px 0}
+ .predictions-grid .grid-row .match-info{padding:8px 0!important}
+ .predictions-grid .grid-row .team-name{max-width:130px}
+ .predictions-grid .grid-row .grid-col:nth-child(1),.predictions-grid .grid-row .grid-col:nth-child(2){align-items:flex-start}
+ .predictions-grid .grid-row .grid-col:nth-child(4),.predictions-grid .grid-row .grid-col:nth-child(5),.predictions-grid .grid-row .grid-col:nth-child(6){min-height:54px}
+}
+body.dark #filter-form{background:var(--card-bg)}
+body.dark .ix-overview-card{background:var(--card-bg)!important}
+
 {% endblock %}
 
 {% block left_sidebar %}
