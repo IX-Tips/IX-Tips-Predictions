@@ -1112,9 +1112,6 @@ def top_picks_view(request):
         "slip_batch": active_batch,
         "accumulator_summary": accumulator_summary,
         "slip_summary": build_top_pick_slip_summary(),
-        "league_table": league_table,
-        "competitions": competitions,
-        "selected_competition": selected_code,
     })
 
 
@@ -1123,9 +1120,9 @@ def won_slips_view(request):
     selected_variant = request.GET.get("variant")
     selected_variant = selected_variant if selected_variant in {"1", "2", "3", "4", "5", "6", "7"} else ""
     won_slips = build_won_slip_groups(selected_variant or None)
-    selected_code = request.GET.get("competition", "PL")
-    league_table = get_league_table(selected_code)
 
+    # Won Slips does not need the live standings sidebar. Avoid triggering a
+    # cold external standings-provider request during this page render.
     return render(request, "predict/won_slips.html", {
         "won_slips": won_slips,
         "selected_variant": selected_variant,
@@ -2420,6 +2417,11 @@ def build_top_pick_slip_summary():
 
 
 def build_won_slip_groups(selected_variant=None):
+    cache_key = f"won_slips:groups:v2:{selected_variant or 'all'}"
+    cached_groups = cache.get(cache_key)
+    if cached_groups is not None:
+        return cached_groups
+
     variant_labels = {
         "1": "Sure 1",
         "2": "Sure 2",
@@ -2492,7 +2494,12 @@ def build_won_slip_groups(selected_variant=None):
             "combined_odds": round(combined_odds, 2) if priced_legs else None,
         })
 
-    return sorted(groups, key=lambda item: (item["match_date"], item["variant"]), reverse=True)
+    groups = sorted(groups, key=lambda item: (item["match_date"], item["variant"]), reverse=True)
+    # Grouping and enriching historical Top Picks is relatively expensive.
+    # Cache the completed result briefly so repeat visits and filter changes
+    # do not rebuild the entire history on every request.
+    cache.set(cache_key, groups, timeout=300)
+    return groups
 
 
 def build_combo_builder_context(size=5, market_filter="", style="safe"):
