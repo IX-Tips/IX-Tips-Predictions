@@ -401,7 +401,7 @@
       </div>
 
       <div class="grid-col predicted-score-numeric">
-        <span class="predicted-score-value" title="Predicted score">
+        <span class="predicted-score-value" title="Predicted score" style="color:inherit!important;background:transparent!important;border:0!important;">
           {{ match.predicted_home_goals }} - {{ match.predicted_away_goals }}
         </span>
       </div>
@@ -409,12 +409,12 @@
       <div class="grid-col outcome-prediction">
         {% if match.status == "FINISHED" and match.actual_winner %}
           {% if match.winner == match.actual_winner %}
-            <div class="winner-circle tip-result--correct" title="Correct outcome">{{ match.winner }}</div>
+            <div class="winner-circle tip-result--correct" title="Correct outcome" style="background:#16a34a!important;color:#fff!important;border:0!important;">{{ match.winner }}</div>
           {% else %}
-            <div class="winner-circle tip-result--incorrect" title="Incorrect outcome">{{ match.winner }}</div>
+            <div class="winner-circle tip-result--incorrect" title="Incorrect outcome" style="background:#dc2626!important;color:#fff!important;border:0!important;">{{ match.winner }}</div>
           {% endif %}
         {% else %}
-          <div class="winner-circle tip-result--pending" title="Match not finished">{{ match.winner }}</div>
+          <div class="winner-circle tip-result--pending" title="Match not finished" style="background:#2563eb!important;color:#fff!important;border:0!important;">{{ match.winner }}</div>
         {% endif %}
 
         <div class="grid-col"></div>
@@ -430,9 +430,9 @@
       <div class="grid-col actual-score-numeric">
         {% if match.actual_result %}
           {% if match.status == "FINISHED" and match.predicted_home_goals == match.actual_home_goals and match.predicted_away_goals == match.actual_away_goals %}
-            <span class="actual-score-value actual-score--correct" title="Exact score prediction">{{ match.actual_result }}</span>
+            <span class="actual-score-value actual-score--correct" title="Exact score prediction" style="color:#16a34a!important;font-weight:800!important;">{{ match.actual_result }}</span>
           {% else %}
-            <span class="actual-score-value">{{ match.actual_result }}</span>
+            <span class="actual-score-value" style="color:inherit!important;font-weight:700!important;">{{ match.actual_result }}</span>
           {% endif %}
         {% endif %}
       </div>
