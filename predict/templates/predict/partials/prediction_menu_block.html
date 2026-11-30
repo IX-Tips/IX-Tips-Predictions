@@ -32,14 +32,8 @@
   </div>
 
   <div class="sidebar-divider"></div>
-  <div class="sidebar-title">My Toolkit</div>
+  <div class="sidebar-title">My Results</div>
   <div class="menu-list">
-    <a class="menu-link {% if active_page == 'combo_builder' %}active{% endif %}" href="{% url 'combo_builder' %}" title="Combo Builder" {% if active_page == 'combo_builder' %}aria-current="page"{% endif %}>
-      <i class='bx bx-layer menu-icon'></i><span class="menu-text">Combo Builder</span>
-    </a>
-    <a class="menu-link {% if active_page == 'combo_history' %}active{% endif %}" href="{% url 'combo_history' %}" title="Combo History" {% if active_page == 'combo_history' %}aria-current="page"{% endif %}>
-      <i class='bx bx-history menu-icon'></i><span class="menu-text">Combo History</span>
-    </a>
     <a class="menu-link {% if active_page == 'won_slips' %}active{% endif %}" href="{% url 'won_slips' %}" title="Won Slips" {% if active_page == 'won_slips' %}aria-current="page"{% endif %}>
       <i class='bx bx-trophy menu-icon'></i><span class="menu-text">Won Slips</span>
     </a>
