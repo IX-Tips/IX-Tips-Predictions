@@ -1,6 +1,7 @@
 from django.conf import settings
 from django.conf.urls.static import static
 from django.urls import path
+from django.views.generic import RedirectView
 from django.http import JsonResponse
 from django.db import connections
 from django.core.cache import cache
@@ -50,11 +51,9 @@ urlpatterns = [
     path("top-picks/", views.top_picks_view, name="top_picks"),
     path("top-picks/won-slips/", views.won_slips_view, name="won_slips"),
     path("top-picks/won-slips/export/pdf/", views.export_won_slips_pdf, name="export_won_slips_pdf"),
-    path("combo-builder/", views.combo_builder_view, name="combo_builder"),
-    path("combo-history/", views.combo_history_view, name="combo_history"),
-    path("combo-history/export/<str:format>/", views.export_combo_history, name="export_combo_history"),
-    path("combo-builder/save/", views.save_combo_slip_view, name="save_combo_slip"),
-    path("combo-builder/generate-all/", views.generate_all_combo_slips_view, name="generate_all_combo_slips"),
+    # Legacy Combo URLs now redirect to Top Picks; Combo is no longer offered.
+    path("combo-builder/", RedirectView.as_view(pattern_name="top_picks", permanent=False)),
+    path("combo-history/", RedirectView.as_view(pattern_name="top_picks", permanent=False)),
     path("match-detail/", views.match_detail_view, name="match_detail"),
     path("market-picks/", views.market_picks_view, name="market_picks"),
     path("market-picks/export/<str:format>/", views.export_market_picks, name="export_market_picks"),
