@@ -147,6 +147,68 @@
 }
 .cs-stat-chip .chip-val { color: var(--blue, #3C91E6); font-size: 1rem; }
 .cs-stat-chip.green .chip-val { color: #16a34a; }
+/* Correct Score page refinement */
+.fixture-card {
+  isolation: isolate;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.fixture-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--info-border);
+  box-shadow: 0 20px 44px var(--shadow);
+}
+.fixture-top > div:first-child { min-width: 0; }
+.meta-line { line-height: 1.5; font-variant-numeric: tabular-nums; }
+.competition-line { margin-top: 3px; line-height: 1.35; }
+.best-score-pill { white-space: nowrap; }
+.match-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+.team-block { min-width: 0; }
+.team-block:last-child { justify-content: flex-end; }
+.team-name { overflow-wrap: anywhere; line-height: 1.3; }
+.team-logo { flex: 0 0 auto; }
+.scoreline-list { align-items: center; gap: 8px; }
+.scoreline-chip {
+  min-width: 56px;
+  min-height: 40px;
+  border: 1px solid var(--border-color);
+  font-variant-numeric: tabular-nums;
+}
+.scoreline-chip.primary { border-color: var(--info-border); }
+.scoreline-chip.correct { font-weight: 800; }
+.cs-stats-strip { align-items: stretch; }
+.cs-stat-chip { min-height: 42px; }
+.cs-stat-chip .chip-val { font-variant-numeric: tabular-nums; }
+.fixture-card .pill-link { display: inline-flex; align-items: center; min-height: 34px; }
+@media (max-width: 767px) {
+  .fixture-card { padding: 15px 13px; }
+  .fixture-top { gap: 10px; }
+  .fixture-top > div:last-child { width: 100%; justify-content: space-between; }
+  .match-row { grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1fr); gap: 7px; }
+  .team-block { gap: 6px; }
+  .team-block:last-child { justify-content: flex-end; }
+  .team-name { font-size: .88rem; }
+  .team-logo { width: 23px; height: 23px; }
+  .vs-chip { width: 32px; height: 32px; font-size: .72rem; }
+  .scoreline-list { gap: 7px; }
+  .scoreline-chip { min-width: 48px; min-height: 38px; padding: 7px 9px; }
+  .cs-stats-strip { gap: 7px; }
+  .cs-stat-chip { flex: 1 1 calc(50% - 7px); justify-content: center; padding: 7px 10px; }
+}
+@media (max-width: 380px) {
+  .match-row { grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr); gap: 5px; }
+  .team-name { font-size: .82rem; }
+  .team-logo { width: 20px; height: 20px; }
+  .vs-chip { width: 28px; height: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fixture-card { transition: none; }
+  .fixture-card:hover { transform: none; }
+}
 @media (max-width: 767px) {
   .fixture-card { border-radius: 18px; padding: 14px; }
   .team-name { font-size: 0.96rem; }
