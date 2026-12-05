@@ -122,14 +122,28 @@ COMPETITION_SPORT_MAP = {
 }
 
 # Cache timeout for odds (seconds)
-ODDS_CACHE_TIMEOUT = 60 * 10  # 10 minutes
+ODDS_CACHE_TIMEOUT = 60 * 60 * 24  # Free-tier budget: at most one successful fetch per sport key per day
 PREFERRED_BOOKMAKERS = ["1xBet", "Tipico"]
 
 # -------------------------
 # Utilities for team normalization / fuzzy matching
 # -------------------------
 def fetch_odds(sport_key):
-    """Fetch odds for one competition"""
+    """Fetch and cache The Odds API data within the project's free-tier budget.
+
+    One request uses two market credits (h2h + totals) for one region. Cache
+    successful responses, including valid empty lists, for 24 hours so manual
+    refreshes and per-competition prediction tasks cannot exhaust the monthly
+    free allocation.
+    """
+    if not sport_key or not ODDS_API_KEY:
+        return []
+
+    cache_key = f"the_odds_api:v2:{sport_key}:eu:h2h,totals"
+    cached = cache.get(cache_key)
+    if cached is not None:
+        return cached
+
     url = f"https://api.the-odds-api.com/v4/sports/{sport_key}/odds/"
     params = {
         "regions": "eu",
@@ -139,11 +153,31 @@ def fetch_odds(sport_key):
     }
     try:
         resp = requests.get(url, params=params, timeout=8)
+        remaining = resp.headers.get("x-requests-remaining")
+        used = resp.headers.get("x-requests-used")
         if resp.status_code == 200:
-            return resp.json()
-        return []
-    except Exception:
-        return []
+            payload = resp.json()
+            if isinstance(payload, list):
+                cache.set(cache_key, payload, timeout=ODDS_CACHE_TIMEOUT)
+                logger.info(
+                    "THE_ODDS_API_USAGE sport=%s used=%s remaining=%s events=%s",
+                    sport_key, used, remaining, len(payload),
+                )
+                return payload
+            logger.warning(
+                "The Odds API returned an unexpected payload for sport=%s",
+                sport_key,
+            )
+        else:
+            logger.warning(
+                "The Odds API request failed sport=%s status=%s used=%s remaining=%s body=%s",
+                sport_key, resp.status_code, used, remaining, getattr(resp, "text", "")[:250],
+            )
+    except requests.RequestException:
+        logger.exception("The Odds API request failed for sport=%s", sport_key)
+    except (TypeError, ValueError):
+        logger.exception("Could not decode The Odds API response for sport=%s", sport_key)
+    return []
 
 
 def extract_odds_from_bookmaker(bookmaker, game):
