@@ -122,7 +122,7 @@ COMPETITION_SPORT_MAP = {
 }
 
 # Cache timeout for odds (seconds)
-ODDS_CACHE_TIMEOUT = 60 * 60 * 24  # Free-tier budget: at most one successful fetch per sport key per day
+ODDS_CACHE_TIMEOUT = 60 * 60 * 36  # 36h keeps 11 two-market sport feeds near 440/500 monthly credits
 PREFERRED_BOOKMAKERS = ["1xBet", "Tipico"]
 
 # -------------------------
