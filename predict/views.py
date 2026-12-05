@@ -1137,9 +1137,6 @@ def won_slips_view(request):
             ("6", "GG"),
             ("7", "Over 2.5"),
         ],
-        "league_table": league_table,
-        "competitions": competitions,
-        "selected_competition": selected_code,
     })
 
 
