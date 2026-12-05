@@ -91,6 +91,7 @@ class DuplicateFixtureAuditTests(TestCase):
         self.assertEqual(keeper.predicted_home_goals, 2)
         self.assertEqual(keeper.predicted_away_goals, 1)
         self.assertTrue(keeper.market_gg)
+        self.assertTrue(keeper.is_accurate)
         odds = MatchOdds.objects.get(match=keeper)
         self.assertEqual(odds.home_win, 1.8)
         self.assertEqual(odds.draw, 3.2)
