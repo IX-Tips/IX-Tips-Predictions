@@ -27,7 +27,7 @@ class TheOddsApiCacheTests(SimpleTestCase):
         get.assert_called_once()
         cache_set.assert_called_once()
         self.assertEqual(cache_set.call_args.args[0], "the_odds_api:v2:soccer_epl:eu:h2h,totals")
-        self.assertEqual(cache_set.call_args.kwargs["timeout"], 60 * 60 * 24)
+        self.assertEqual(cache_set.call_args.kwargs["timeout"], 60 * 60 * 36)
 
     @patch("predict.views.cache.set")
     @patch("predict.views.cache.get", return_value=None)
