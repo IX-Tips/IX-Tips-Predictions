@@ -112,13 +112,30 @@ class Command(BaseCommand):
                             keeper_odds.market_sources = merged_sources
                             keeper_odds.save()
 
-                    # Preserve any available final/half-time result and status.
-                    for field in (
+                    # Preserve useful prediction data as well as final scores.
+                    # The selected keeper may be the most complete row overall,
+                    # but another provider row can still contain a missing field.
+                    merge_fields = (
+                        "predicted_home_goals", "predicted_away_goals",
+                        "predicted_home_rate", "predicted_away_rate",
+                        "predicted_result", "odds_gg", "odds_over_25",
+                        "odds_home", "odds_draw", "odds_away",
                         "actual_home_goals", "actual_away_goals",
                         "actual_ht_home_goals", "actual_ht_away_goals",
-                    ):
-                        if getattr(keeper, field) is None and getattr(duplicate, field) is not None:
+                    )
+                    for field in merge_fields:
+                        if getattr(keeper, field) in (None, "") and getattr(duplicate, field) not in (None, ""):
                             setattr(keeper, field, getattr(duplicate, field))
+
+                    # Preserve positive market flags from either record.
+                    for field in (
+                        "market_over_1_5", "market_over_2_5",
+                        "market_under_1_5", "market_under_2_5",
+                        "market_gg", "market_nogg",
+                    ):
+                        if getattr(duplicate, field):
+                            setattr(keeper, field, True)
+
                     if duplicate.is_accurate:
                         keeper.is_accurate = True
                     if str(duplicate.status or "").upper() in {"FINISHED", "AWARDED"}:
