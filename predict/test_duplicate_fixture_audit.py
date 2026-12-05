@@ -42,6 +42,9 @@ class DuplicateFixtureAuditTests(TestCase):
             status="FINISHED",
             actual_home_goals=1,
             actual_away_goals=0,
+            predicted_home_goals=None,
+            predicted_away_goals=None,
+            market_gg=True,
         )
         MatchOdds.objects.create(
             match=first,
@@ -65,6 +68,9 @@ class DuplicateFixtureAuditTests(TestCase):
         self.assertEqual(keeper.actual_home_goals, 1)
         self.assertEqual(keeper.actual_away_goals, 0)
         self.assertEqual(keeper.status, "FINISHED")
+        self.assertEqual(keeper.predicted_home_goals, 2)
+        self.assertEqual(keeper.predicted_away_goals, 1)
+        self.assertTrue(keeper.market_gg)
         odds = MatchOdds.objects.get(match=keeper)
         self.assertEqual(odds.home_win, 1.8)
         self.assertEqual(odds.draw, 3.2)
