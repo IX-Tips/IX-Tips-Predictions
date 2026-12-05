@@ -1,0 +1,83 @@
+name: Backup-first duplicate fixture cleanup
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_cleanup:
+        description: 'Type APPLY_DUPLICATE_FIXTURE_CLEANUP to authorize production cleanup'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ix-tips-production-duplicate-cleanup
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    name: Verify backup and merge duplicate fixtures
+    if: github.ref == 'refs/heads/main' && inputs.confirm_cleanup == 'APPLY_DUPLICATE_FIXTURE_CLEANUP'
+    runs-on: self-hosted
+    timeout-minutes: 30
+    steps:
+      - name: Backup, verify, clean, and audit
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          umask 077
+
+          PROJECT_DIR="/opt/ix_tips"
+          BACKUP_DIR="$PROJECT_DIR/backups"
+          STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
+          BACKUP_FILE="$BACKUP_DIR/ix_tips_pre_duplicate_cleanup_$STAMP.dump"
+          TEMP_FILE="$BACKUP_FILE.partial"
+          BEFORE_LOG="$BACKUP_DIR/duplicate_audit_before_$STAMP.log"
+          APPLY_LOG="$BACKUP_DIR/duplicate_cleanup_$STAMP.log"
+          AFTER_LOG="$BACKUP_DIR/duplicate_audit_after_$STAMP.log"
+
+          test -f "$PROJECT_DIR/docker-compose.yml"
+          test -f "$PROJECT_DIR/.env"
+          mkdir -p "$BACKUP_DIR"
+          chmod 700 "$BACKUP_DIR"
+
+          COMPOSE=(docker compose --project-name ix_tips --project-directory "$PROJECT_DIR" -f "$PROJECT_DIR/docker-compose.yml")
+          if [[ -f "$PROJECT_DIR/docker-compose.override.yml" ]]; then
+            COMPOSE+=(-f "$PROJECT_DIR/docker-compose.override.yml")
+          fi
+
+          "${COMPOSE[@]}" config --quiet
+          "${COMPOSE[@]}" ps
+          AVAILABLE_KB="$(df -Pk "$BACKUP_DIR" | awk 'NR==2 {print $4}')"
+          if [[ -z "$AVAILABLE_KB" || "$AVAILABLE_KB" -lt 1048576 ]]; then
+            echo "Refusing cleanup: at least 1 GiB of free space is required for a safe backup."
+            exit 1
+          fi
+
+          echo "Creating PostgreSQL custom-format backup: $BACKUP_FILE"
+          rm -f "$TEMP_FILE"
+          "${COMPOSE[@]}" exec -T db pg_dump -U postgres -d ix_tips -Fc > "$TEMP_FILE"
+          test -s "$TEMP_FILE"
+          if [[ "$(stat -c %s "$TEMP_FILE")" -lt 1024 ]]; then
+            echo "Backup is unexpectedly small; refusing cleanup."
+            exit 1
+          fi
+
+          echo "Verifying backup archive with pg_restore --list."
+          "${COMPOSE[@]}" exec -T db pg_restore --list - < "$TEMP_FILE" >/dev/null
+          mv "$TEMP_FILE" "$BACKUP_FILE"
+          chmod 600 "$BACKUP_FILE"
+          echo "VERIFIED_BACKUP=$BACKUP_FILE"
+          ls -lh "$BACKUP_FILE"
+
+          echo "Running pre-cleanup duplicate audit."
+          "${COMPOSE[@]}" exec -T app python manage.py audit_duplicate_fixtures | tee "$BEFORE_LOG"
+
+          echo "Applying approved duplicate fixture merge."
+          "${COMPOSE[@]}" exec -T app python manage.py audit_duplicate_fixtures --apply | tee "$APPLY_LOG"
+
+          echo "Running post-cleanup read-only audit."
+          "${COMPOSE[@]}" exec -T app python manage.py audit_duplicate_fixtures | tee "$AFTER_LOG"
+
+          echo "Cleanup workflow completed. Backup and audit logs are retained in $BACKUP_DIR."
