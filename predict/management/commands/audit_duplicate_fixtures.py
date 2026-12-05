@@ -142,21 +142,34 @@ class Command(BaseCommand):
                         if getattr(keeper, field) in (None, "") and getattr(duplicate, field) not in (None, ""):
                             setattr(keeper, field, getattr(duplicate, field))
 
-                    # Preserve positive market flags from either record.
-                    for field in (
-                        "market_over_1_5", "market_over_2_5",
-                        "market_under_1_5", "market_under_2_5",
-                        "market_gg", "market_nogg",
-                    ):
-                        if getattr(duplicate, field):
-                            setattr(keeper, field, True)
-
-                    if duplicate.is_accurate:
-                        keeper.is_accurate = True
                     if str(duplicate.status or "").upper() in {"FINISHED", "AWARDED"}:
                         keeper.status = duplicate.status
                     duplicate.delete()
                     deleted_rows += 1
+
+                # Recompute derived markets and accuracy from the retained
+                # prediction and result instead of OR-ing flags from conflicting
+                # provider predictions.
+                if keeper.predicted_home_goals is not None and keeper.predicted_away_goals is not None:
+                    total_goals = keeper.predicted_home_goals + keeper.predicted_away_goals
+                    keeper.market_over_1_5 = total_goals >= 2
+                    keeper.market_over_2_5 = total_goals >= 3
+                    keeper.market_under_1_5 = total_goals < 2
+                    keeper.market_under_2_5 = total_goals < 3
+                    keeper.market_gg = keeper.predicted_home_goals > 0 and keeper.predicted_away_goals > 0
+                    keeper.market_nogg = not keeper.market_gg
+                    if keeper.actual_home_goals is not None and keeper.actual_away_goals is not None:
+                        predicted_result = (
+                            "Home" if keeper.predicted_home_goals > keeper.predicted_away_goals
+                            else "Away" if keeper.predicted_home_goals < keeper.predicted_away_goals
+                            else "Draw"
+                        )
+                        actual_result = (
+                            "Home" if keeper.actual_home_goals > keeper.actual_away_goals
+                            else "Away" if keeper.actual_home_goals < keeper.actual_away_goals
+                            else "Draw"
+                        )
+                        keeper.is_accurate = predicted_result == actual_result
 
                 # A canonical ID may already belong to another row outside this
                 # normalized group; never violate the unique match_id constraint.
