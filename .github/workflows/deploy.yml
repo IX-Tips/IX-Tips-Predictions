@@ -196,3 +196,17 @@ jobs:
 
           trap - EXIT
           echo "Oracle deployment completed successfully."
+
+      - name: Run read-only duplicate fixture audit
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+
+          PROJECT_DIR="/opt/ix_tips"
+          COMPOSE=(docker compose --project-name ix_tips --project-directory "$PROJECT_DIR" -f "$PROJECT_DIR/docker-compose.yml")
+          if [[ -f "$PROJECT_DIR/docker-compose.override.yml" ]]; then
+            COMPOSE+=(-f "$PROJECT_DIR/docker-compose.override.yml")
+          fi
+
+          echo "Running read-only duplicate fixture audit (no database changes)."
+          "${COMPOSE[@]}" exec -T app python manage.py audit_duplicate_fixtures
