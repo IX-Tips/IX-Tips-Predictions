@@ -69,6 +69,21 @@ class Command(BaseCommand):
         deleted_rows = 0
         with transaction.atomic():
             for key, rows in duplicates:
+                # Conflicting completed scores need human review. Do not choose
+                # one provider's result and silently discard the other.
+                completed_scores = {
+                    (row.actual_home_goals, row.actual_away_goals)
+                    for row in rows
+                    if row.actual_home_goals is not None and row.actual_away_goals is not None
+                }
+                if len(completed_scores) > 1:
+                    self.stdout.write(self.style.ERROR(
+                        f"Skipped conflicting results for {key[0]} | {key[1]} | "
+                        f"{rows[0].home_team} vs {rows[0].away_team}: "
+                        f"{sorted(completed_scores)}"
+                    ))
+                    continue
+
                 # Prefer a completed record with a real score, then the most
                 # complete record, then the oldest row for stable references.
                 def completeness(row):
