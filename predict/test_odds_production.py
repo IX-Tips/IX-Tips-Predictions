@@ -161,6 +161,42 @@ class ProductionOddsUpdaterTests(TestCase):
 
     @patch("predict.views.fetch_odds_for_date")
     @patch("predict.views.fetch_odds")
+    def test_african_competitions_other_than_kenya_and_nigeria_use_fallback(
+        self, fetch_primary, fetch_fallback
+    ):
+        prediction = self.make_prediction(
+            competition="ALG", home="MC Alger", away="USM Alger"
+        )
+        fetch_fallback.return_value = [{
+            "home_team": "MC Alger",
+            "away_team": "USM Alger",
+            "bookmakers": [{
+                "title": "API-Football Bookmaker",
+                "markets": [{
+                    "key": "h2h",
+                    "outcomes": [
+                        {"name": "MC Alger", "price": 1.9},
+                        {"name": "Draw", "price": 3.0},
+                        {"name": "USM Alger", "price": 4.2},
+                    ],
+                }],
+            }],
+        }]
+
+        self.assertEqual(
+            update_odds_in_db("ALG", match_dates=[prediction.match_date]), 1
+        )
+        fetch_primary.assert_not_called()
+        fetch_fallback.assert_called_once_with(
+            odds_api_key="", sport_key=None, match_date="2026-11-28"
+        )
+        saved = MatchOdds.objects.get(match=prediction)
+        self.assertEqual(saved.home_win, 1.9)
+        self.assertEqual(saved.draw, 3.0)
+        self.assertEqual(saved.away_win, 4.2)
+
+    @patch("predict.views.fetch_odds_for_date")
+    @patch("predict.views.fetch_odds")
     def test_nigeria_is_routed_to_fallback_without_primary_sport_key(
         self, fetch_primary, fetch_fallback
     ):
