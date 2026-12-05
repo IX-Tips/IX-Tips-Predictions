@@ -601,22 +601,23 @@ def update_odds_in_db(competition_code, match_dates=None):
     odds_data = fetch_odds(sport_key) if sport_key else []
     saved_count = _persist_odds_events(candidate_predictions, odds_data)
 
-    # API-Football's odds endpoint is date-scoped and returns fixtures across
-    # competitions. Limit this integration to the African leagues whose
-    # primary fixture feeds are FKF and NPFL; competition/date/team matching
-    # prevents prices from leaking onto another league's predictions.
-    if competition_code in {"KEN", "NGA"}:
-        predictions_by_date = {}
-        for prediction in candidate_predictions:
-            predictions_by_date.setdefault(prediction.match_date, []).append(prediction)
+    # API-Football's odds endpoint is date-scoped and can return events from
+    # multiple competitions. Use it as a secondary source for every league:
+    # The Odds API prices are persisted first, then API-Football only fills
+    # missing markets/fixtures through the non-destructive odds upsert. The
+    # date-level cache in fetch_odds_for_date keeps this to one API request per
+    # match date across all competitions, within the 100-request daily quota.
+    predictions_by_date = {}
+    for prediction in candidate_predictions:
+        predictions_by_date.setdefault(prediction.match_date, []).append(prediction)
 
-        for match_date, date_predictions in predictions_by_date.items():
-            fallback_events = fetch_odds_for_date(
-                odds_api_key="",
-                sport_key=None,
-                match_date=match_date.isoformat(),
-            )
-            saved_count += _persist_odds_events(date_predictions, fallback_events)
+    for match_date, date_predictions in predictions_by_date.items():
+        fallback_events = fetch_odds_for_date(
+            odds_api_key="",
+            sport_key=None,
+            match_date=match_date.isoformat(),
+        )
+        saved_count += _persist_odds_events(date_predictions, fallback_events)
 
     return saved_count
 
