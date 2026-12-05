@@ -34,6 +34,26 @@ class DuplicateFixtureAuditTests(TestCase):
         self.assertIn("duplicate groups: 1", output.getvalue())
         self.assertIn("No database rows were changed", output.getvalue())
 
+    def test_apply_skips_duplicates_with_conflicting_final_scores(self):
+        self.create_fixture(
+            "provider-a",
+            status="FINISHED",
+            actual_home_goals=2,
+            actual_away_goals=0,
+        )
+        self.create_fixture(
+            "provider-b",
+            status="FINISHED",
+            actual_home_goals=1,
+            actual_away_goals=0,
+        )
+
+        output = StringIO()
+        call_command("audit_duplicate_fixtures", "--apply", stdout=output)
+
+        self.assertEqual(MatchPrediction.objects.count(), 2)
+        self.assertIn("Skipped conflicting results", output.getvalue())
+
     def test_apply_merges_scores_and_odds_before_deleting_duplicate(self):
         first = self.create_fixture("provider-a")
         second = self.create_fixture(
