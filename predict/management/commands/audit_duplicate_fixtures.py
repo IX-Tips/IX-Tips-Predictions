@@ -1,0 +1,138 @@
+from collections import defaultdict
+
+from django.core.management.base import BaseCommand
+from django.db import transaction
+
+from predict.models import MatchOdds, MatchPrediction
+from predict.utils import _normalize_team_lookup_value, canonical_fixture_match_id
+
+
+class Command(BaseCommand):
+    help = (
+        "Audit duplicate MatchPrediction fixtures. Defaults to a read-only report; "
+        "use --apply only after taking a database backup."
+    )
+
+    def add_arguments(self, parser):
+        parser.add_argument(
+            "--apply", action="store_true",
+            help="Merge duplicate prediction rows and delete redundant rows.",
+        )
+        parser.add_argument(
+            "--competition", type=str, default=None,
+            help="Limit the audit to one competition code.",
+        )
+
+    def handle(self, *args, **options):
+        queryset = MatchPrediction.objects.all().order_by("competition", "match_date", "pk")
+        if options.get("competition"):
+            queryset = queryset.filter(competition=options["competition"].strip())
+
+        groups = defaultdict(list)
+        for row in queryset.iterator(chunk_size=2000):
+            key = (
+                row.competition.strip().casefold(),
+                row.match_date,
+                _normalize_team_lookup_value(row.home_team),
+                _normalize_team_lookup_value(row.away_team),
+            )
+            if key[2] and key[3]:
+                groups[key].append(row)
+
+        duplicates = [(key, rows) for key, rows in groups.items() if len(rows) > 1]
+        duplicate_rows = sum(len(rows) - 1 for _, rows in duplicates)
+        self.stdout.write(
+            f"Fixture groups checked: {len(groups)}; duplicate groups: {len(duplicates)}; "
+            f"redundant rows: {duplicate_rows}."
+        )
+
+        for key, rows in duplicates:
+            self.stdout.write(
+                f"\n{key[0]} | {key[1]} | {rows[0].home_team} vs {rows[0].away_team}"
+            )
+            for row in rows:
+                has_score = row.actual_home_goals is not None and row.actual_away_goals is not None
+                has_odds = MatchOdds.objects.filter(match=row).exists()
+                self.stdout.write(
+                    f"  id={row.pk} match_id={row.match_id!r} status={row.status} "
+                    f"score={has_score} odds={has_odds}"
+                )
+
+        if not options["apply"]:
+            self.stdout.write(self.style.WARNING(
+                "\nRead-only audit complete. No database rows were changed. "
+                "Take a verified backup before rerunning with --apply."
+            ))
+            return
+
+        merged_groups = 0
+        deleted_rows = 0
+        with transaction.atomic():
+            for key, rows in duplicates:
+                # Prefer a completed record with a real score, then the most
+                # complete record, then the oldest row for stable references.
+                def completeness(row):
+                    score = row.actual_home_goals is not None and row.actual_away_goals is not None
+                    return (
+                        int(score),
+                        int(bool(row.predicted_home_goals is not None and row.predicted_away_goals is not None)),
+                        int(bool(row.predicted_result)),
+                        -row.pk,
+                    )
+
+                rows = sorted(rows, key=completeness, reverse=True)
+                keeper = rows[0]
+                canonical_id = canonical_fixture_match_id(
+                    keeper.competition, keeper.match_date, keeper.home_team, keeper.away_team,
+                )
+
+                keeper_odds = MatchOdds.objects.filter(match=keeper).first()
+                for duplicate in rows[1:]:
+                    duplicate_odds = MatchOdds.objects.filter(match=duplicate).first()
+                    if duplicate_odds:
+                        if keeper_odds is None:
+                            duplicate_odds.match = keeper
+                            duplicate_odds.save(update_fields=[
+                                "match", "home_win", "draw", "away_win", "over_2_5",
+                                "under_2_5", "btts_yes", "btts_no", "bookmaker",
+                                "market_sources", "last_updated",
+                            ])
+                            keeper_odds = duplicate_odds
+                        else:
+                            for field in (
+                                "home_win", "draw", "away_win", "over_2_5",
+                                "under_2_5", "btts_yes", "btts_no", "bookmaker",
+                            ):
+                                if getattr(keeper_odds, field) in (None, ""):
+                                    value = getattr(duplicate_odds, field)
+                                    if value not in (None, ""):
+                                        setattr(keeper_odds, field, value)
+                            merged_sources = dict(duplicate_odds.market_sources or {})
+                            merged_sources.update(keeper_odds.market_sources or {})
+                            keeper_odds.market_sources = merged_sources
+                            keeper_odds.save()
+
+                    # Preserve any available final/half-time result and status.
+                    for field in (
+                        "actual_home_goals", "actual_away_goals",
+                        "actual_ht_home_goals", "actual_ht_away_goals",
+                    ):
+                        if getattr(keeper, field) is None and getattr(duplicate, field) is not None:
+                            setattr(keeper, field, getattr(duplicate, field))
+                    if duplicate.is_accurate:
+                        keeper.is_accurate = True
+                    if str(duplicate.status or "").upper() in {"FINISHED", "AWARDED"}:
+                        keeper.status = duplicate.status
+                    duplicate.delete()
+                    deleted_rows += 1
+
+                # A canonical ID may already belong to another row outside this
+                # normalized group; never violate the unique match_id constraint.
+                if not MatchPrediction.objects.exclude(pk=keeper.pk).filter(match_id=canonical_id).exists():
+                    keeper.match_id = canonical_id
+                keeper.save()
+                merged_groups += 1
+
+        self.stdout.write(self.style.SUCCESS(
+            f"Cleanup complete: merged {merged_groups} groups and removed {deleted_rows} duplicate rows."
+        ))
